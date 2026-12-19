@@ -410,6 +410,49 @@ pub async fn upload_skin(app: AppHandle, state: State<'_, AppState>) -> Result<S
 }
 
 #[tauri::command]
+pub async fn reset_skin(state: State<'_, AppState>) -> Result<String, String> {
+    let cfg = state.cfg.lock().await.clone();
+    let p = mode_dir(&cfg.mode).join("skin.png");
+    if p.exists() {
+        std::fs::remove_file(&p).map_err(|e| e.to_string())?;
+    }
+    Ok("Skin restablecida.".to_string())
+}
+
+#[tauri::command]
+pub async fn upload_cape(app: AppHandle, state: State<'_, AppState>) -> Result<String, String> {
+    let file = app
+        .dialog()
+        .file()
+        .add_filter("Capa PNG", &["png"])
+        .blocking_pick_file();
+    let Some(picked) = file else {
+        return Ok("Subida cancelada.".to_string());
+    };
+    let src = picked.into_path().map_err(|e| e.to_string())?;
+    let cfg = state.cfg.lock().await.clone();
+    let dest_dir = mode_dir(&cfg.mode);
+    std::fs::create_dir_all(&dest_dir).map_err(|e| e.to_string())?;
+    std::fs::copy(&src, dest_dir.join("cape.png")).map_err(|e| e.to_string())?;
+    let name = src
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("cape.png")
+        .to_string();
+    Ok(format!("Capa aplicada: {}", name))
+}
+
+#[tauri::command]
+pub async fn reset_cape(state: State<'_, AppState>) -> Result<String, String> {
+    let cfg = state.cfg.lock().await.clone();
+    let p = mode_dir(&cfg.mode).join("cape.png");
+    if p.exists() {
+        std::fs::remove_file(&p).map_err(|e| e.to_string())?;
+    }
+    Ok("Capa restablecida.".to_string())
+}
+
+#[tauri::command]
 pub async fn save_settings(
     ram_gb: u32,
     java_path: String,

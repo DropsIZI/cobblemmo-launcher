@@ -60,7 +60,20 @@
     skin: {
       head: "assets/brand/steve-head.png",
       body: "assets/brand/steve-body.png",
+      raw_skin: "assets/brand/steve.png",
+      cape: null,
+      model: "default",
       source: "default",
+      cape_source: "none",
+    },
+    activeTab: "home",
+    viewer3d: {
+      instance: null,
+      observer: null,
+      autoRotate: true,
+      anim: "idle",
+      showCape: true,
+      backEquipment: "cape",
     },
   };
 
@@ -133,7 +146,15 @@
       return { loggedIn: true, premium: false, username: args.username || "Jugador" };
     }
     if (cmd === "get_skin") {
-      return { head: "assets/brand/steve-head.png", body: "assets/brand/steve-body.png", source: "default" };
+      return {
+        head: "assets/brand/steve-head.png",
+        body: "assets/brand/steve-body.png",
+        raw_skin: "assets/brand/steve.png",
+        cape: null,
+        model: "default",
+        source: "default",
+        cape_source: "none",
+      };
     }
     return null;
   }
@@ -227,9 +248,13 @@
     conn.classList.toggle("offline", !state.premium);
 
     $("skinUsername").textContent = state.username || "Jugador";
+    $("skinTabName").textContent = state.username || "Jugador";
     const badge = $("skinBadge");
     badge.textContent = state.premium ? "PREMIUM" : "OFFLINE";
     badge.classList.toggle("premium", state.premium);
+    const tabBadge = $("skinTabBadge");
+    tabBadge.textContent = state.premium ? "PREMIUM" : "OFFLINE";
+    tabBadge.classList.toggle("premium", state.premium);
 
     $("editSkinBtn").classList.toggle("hidden", !state.premium);
     $("lockedSkinBtn").classList.toggle("hidden", state.premium);
@@ -249,15 +274,152 @@
   }
 
   function renderSkin() {
-    $("headAvatar").src = state.skin.head || "assets/brand/steve-head.png";
-    $("bodyAvatar").src = state.skin.body || "assets/brand/steve-body.png";
-    $("bodyAvatarLg").src = state.skin.body || "assets/brand/steve-body.png";
-    $("skinSource").textContent =
+    const headSrc = state.skin.head || "assets/brand/steve-head.png";
+    const bodySrc = state.skin.body || "assets/brand/steve-body.png";
+    $("headAvatar").src = headSrc;
+    $("bodyAvatar").src = bodySrc;
+    $("bodyAvatarLg").src = bodySrc;
+    $("skinTabHead").src = headSrc;
+    $("skinFallbackImg").src = bodySrc;
+
+    const srcLabel =
       state.skin.source === "premium"
         ? "Skin de Mojang"
         : state.skin.source === "custom"
         ? "Skin personalizada"
         : "Skin por defecto";
+    $("skinSource").textContent = srcLabel;
+    $("skinTabSource").textContent = srcLabel;
+
+    // Model buttons
+    const model = state.skin.model === "slim" ? "slim" : "default";
+    $("modelDefaultBtn").classList.toggle("active", model === "default");
+    $("modelSlimBtn").classList.toggle("active", model === "slim");
+
+    // Cape status & controls
+    const hasCape = Boolean(state.skin.cape);
+    const capeText =
+      state.skin.cape_source === "mojang"
+        ? "Capa oficial Mojang"
+        : state.skin.cape_source === "custom"
+        ? "Capa personalizada"
+        : "Sin capa";
+    $("capeStatusText").textContent = capeText;
+    const capeTag = $("skinCapeTag");
+    capeTag.textContent = hasCape
+      ? state.skin.cape_source === "mojang"
+        ? "CAPA MOJANG"
+        : "CAPA PROPIA"
+      : "SIN CAPA";
+    capeTag.classList.toggle("premium", hasCape);
+
+    $("backCapeBtn").disabled = !hasCape;
+    $("backElytraBtn").disabled = !hasCape;
+    $("showCapeToggle").disabled = !hasCape;
+    $("resetCapeBtn").disabled = state.skin.cape_source !== "custom";
+
+    syncViewer3D();
+  }
+
+  function switchTab(tab) {
+    state.activeTab = tab === "skins" ? "skins" : "home";
+    $("viewHome").classList.toggle("hidden", state.activeTab !== "home");
+    $("viewSkins").classList.toggle("hidden", state.activeTab !== "skins");
+    $("tabHomeBtn").classList.toggle("active", state.activeTab === "home");
+    $("tabSkinsBtn").classList.toggle("active", state.activeTab === "skins");
+
+    if (state.activeTab === "skins") {
+      requestAnimationFrame(() => {
+        ensureViewer3D();
+        resizeViewer3D();
+        syncViewer3D();
+      });
+    }
+  }
+
+  function applyViewerAnimation() {
+    const v = state.viewer3d.instance;
+    if (!v || !window.skinview3d) return;
+    if (state.viewer3d.anim === "walk") {
+      v.animation = new window.skinview3d.WalkingAnimation();
+      v.animation.speed = 0.7;
+    } else if (state.viewer3d.anim === "run") {
+      v.animation = new window.skinview3d.RunningAnimation();
+      v.animation.speed = 0.75;
+    } else {
+      v.animation = new window.skinview3d.IdleAnimation();
+    }
+  }
+
+  function resizeViewer3D() {
+    const v = state.viewer3d.instance;
+    const wrap = $("skinCanvasWrap");
+    if (!v || !wrap) return;
+    const rect = wrap.getBoundingClientRect();
+    if (rect.width > 10 && rect.height > 10) {
+      v.setSize(Math.floor(rect.width), Math.floor(rect.height));
+    }
+  }
+
+  function ensureViewer3D() {
+    if (state.viewer3d.instance) return state.viewer3d.instance;
+    if (!window.skinview3d) {
+      $("skin3dFallback").classList.remove("hidden");
+      return null;
+    }
+    const wrap = $("skinCanvasWrap");
+    const canvas = $("skinCanvas");
+    if (!wrap || !canvas) return null;
+    try {
+      const rect = wrap.getBoundingClientRect();
+      const w = Math.max(320, Math.floor(rect.width || 560));
+      const h = Math.max(300, Math.floor(rect.height || 380));
+      const viewer = new window.skinview3d.SkinViewer({
+        canvas,
+        width: w,
+        height: h,
+        skin: state.skin.raw_skin || "assets/brand/steve.png",
+        enableControls: true,
+        zoom: 0.85,
+      });
+      viewer.autoRotate = state.viewer3d.autoRotate;
+      viewer.autoRotateSpeed = 0.55;
+      viewer.controls.enablePan = false;
+      viewer.controls.minDistance = 18;
+      viewer.controls.maxDistance = 80;
+      viewer.cameraLight.intensity = 0.75;
+      viewer.globalLight.intensity = 0.75;
+      state.viewer3d.instance = viewer;
+      applyViewerAnimation();
+
+      if (typeof ResizeObserver !== "undefined") {
+        const obs = new ResizeObserver(() => resizeViewer3D());
+        obs.observe(wrap);
+        state.viewer3d.observer = obs;
+      }
+      $("skin3dFallback").classList.add("hidden");
+      return viewer;
+    } catch (_) {
+      $("skin3dFallback").classList.remove("hidden");
+      return null;
+    }
+  }
+
+  function syncViewer3D() {
+    const v = state.viewer3d.instance;
+    if (!v) return;
+    const raw = state.skin.raw_skin || "assets/brand/steve.png";
+    const model = state.skin.model === "slim" ? "slim" : "default";
+    v.loadSkin(raw, { model }).catch(() => {});
+
+    if (state.skin.cape && state.viewer3d.showCape) {
+      v.loadCape(state.skin.cape, {
+        backEquipment: state.viewer3d.backEquipment === "elytra" ? "elytra" : "cape",
+      }).catch(() => {});
+    } else {
+      v.loadCape(null).catch(() => {});
+    }
+    v.autoRotate = state.viewer3d.autoRotate;
   }
 
   function renderModes() {
@@ -523,12 +685,15 @@
       }
     });
 
-    // Skin modal
-    $("editSkinBtn").addEventListener("click", () => {
-      if (!state.premium) return;
-      $("skinUploadStatus").textContent = "";
-      $("skinModal").classList.remove("hidden");
+    // Tabs navigation
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
     });
+
+    // Skin card button opens dedicated 3D Skins tab
+    $("editSkinBtn").addEventListener("click", () => switchTab("skins"));
+
+    // Legacy modal upload button (kept safe)
     $("uploadSkinBtn").addEventListener("click", async () => {
       try {
         const msg = await invoke("upload_skin");
@@ -536,6 +701,108 @@
         refreshSkin();
       } catch (e) {
         $("skinUploadStatus").textContent = String(e);
+      }
+    });
+
+    // 3D Skins Studio controls
+    document.querySelectorAll("[data-anim]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const anim = btn.getAttribute("data-anim");
+        state.viewer3d.anim = anim;
+        document.querySelectorAll("[data-anim]").forEach((b) =>
+          b.classList.toggle("active", b === btn)
+        );
+        applyViewerAnimation();
+      });
+    });
+
+    $("toggleAutoRotateBtn").addEventListener("click", () => {
+      state.viewer3d.autoRotate = !state.viewer3d.autoRotate;
+      $("toggleAutoRotateBtn").classList.toggle("active", state.viewer3d.autoRotate);
+      if (state.viewer3d.instance) {
+        state.viewer3d.instance.autoRotate = state.viewer3d.autoRotate;
+      }
+    });
+
+    $("flipBackBtn").addEventListener("click", () => {
+      const v = state.viewer3d.instance;
+      if (!v) return;
+      state.viewer3d.autoRotate = false;
+      $("toggleAutoRotateBtn").classList.remove("active");
+      v.autoRotate = false;
+      // Position camera behind the player to inspect the cape
+      v.camera.position.set(0, 6, -42);
+      v.controls.update();
+    });
+
+    $("resetCamBtn").addEventListener("click", () => {
+      const v = state.viewer3d.instance;
+      if (!v) return;
+      v.resetCameraPose();
+      v.controls.update();
+    });
+
+    document.querySelectorAll("[data-model]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.skin.model = btn.getAttribute("data-model");
+        renderSkin();
+      });
+    });
+
+    document.querySelectorAll("[data-back]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.viewer3d.backEquipment = btn.getAttribute("data-back");
+        document.querySelectorAll("[data-back]").forEach((b) =>
+          b.classList.toggle("active", b === btn)
+        );
+        syncViewer3D();
+      });
+    });
+
+    $("showCapeToggle").addEventListener("change", (e) => {
+      state.viewer3d.showCape = Boolean(e.target.checked);
+      syncViewer3D();
+    });
+
+    $("uploadSkinTabBtn").addEventListener("click", async () => {
+      try {
+        const msg = await invoke("upload_skin");
+        $("skinTabMsg").textContent = msg || "";
+        await refreshSkin();
+      } catch (e) {
+        $("skinTabMsg").textContent = String(e);
+      }
+    });
+
+    $("resetSkinTabBtn").addEventListener("click", async () => {
+      try {
+        const msg = await invoke("reset_skin");
+        $("skinTabMsg").textContent = msg || "";
+        await refreshSkin();
+      } catch (e) {
+        $("skinTabMsg").textContent = String(e);
+      }
+    });
+
+    $("uploadCapeBtn").addEventListener("click", async () => {
+      try {
+        const msg = await invoke("upload_cape");
+        $("skinTabMsg").textContent = msg || "";
+        state.viewer3d.showCape = true;
+        $("showCapeToggle").checked = true;
+        await refreshSkin();
+      } catch (e) {
+        $("skinTabMsg").textContent = String(e);
+      }
+    });
+
+    $("resetCapeBtn").addEventListener("click", async () => {
+      try {
+        const msg = await invoke("reset_cape");
+        $("skinTabMsg").textContent = msg || "";
+        await refreshSkin();
+      } catch (e) {
+        $("skinTabMsg").textContent = String(e);
       }
     });
 

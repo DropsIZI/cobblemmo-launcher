@@ -20,6 +20,17 @@
         <span class="brand-wordmark" data-tauri-drag-region>CobbleMMO <em>Network</em></span>
       </div>
 
+      <nav class="nav-tabs" aria-label="Navegación principal">
+        <button id="tabHomeBtn" class="nav-tab active" type="button" data-tab="home">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          Inicio
+        </button>
+        <button id="tabSkinsBtn" class="nav-tab" type="button" data-tab="skins">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Skins 3D
+        </button>
+      </nav>
+
       <div class="topbar-right">
         <div id="userChip" class="user-chip hidden">
           <div class="user-meta">
@@ -49,6 +60,8 @@
 
     <!-- ===== MAIN CONTENT ===== -->
     <main class="main">
+      <!-- HOME TAB -->
+      <div id="viewHome" class="tab-view">
       <div class="workspace-grid">
         <div class="left-stack">
           <!-- NEWS PANEL -->
@@ -151,6 +164,90 @@
             <div id="progressBar" class="progress-fill"></div>
           </div>
         </div>
+      </section>
+      </div>
+
+      <!-- SKINS 3D TAB -->
+      <section id="viewSkins" class="tab-view skins-view hidden" aria-label="Gestor de skins y capas 3D">
+        <div class="panel skin-stage-card">
+          <div class="skin-stage-top">
+            <div>
+              <h2 class="skin-heading">Vista previa 3D</h2>
+              <span class="skin-stage-hint">Arrastra para girar 360° · Rueda para acercar</span>
+            </div>
+            <span id="skinCapeTag" class="tier-badge">SIN CAPA</span>
+          </div>
+
+          <div id="skinCanvasWrap" class="skin-canvas-wrap">
+            <div class="skin-floor-3d"></div>
+            <canvas id="skinCanvas"></canvas>
+            <div id="skin3dFallback" class="skin-3d-fallback hidden">
+              <img id="skinFallbackImg" src="assets/brand/steve-body.png" alt="Skin">
+              <span>WebGL no disponible</span>
+            </div>
+          </div>
+
+          <div class="skin-controls-bar">
+            <div class="seg-group" role="group" aria-label="Animación">
+              <button class="seg-btn active" type="button" data-anim="idle">Reposo</button>
+              <button class="seg-btn" type="button" data-anim="walk">Caminar</button>
+              <button class="seg-btn" type="button" data-anim="run">Correr</button>
+            </div>
+            <div class="bar-actions">
+              <button id="toggleAutoRotateBtn" class="chip-btn active" type="button">Auto-girar</button>
+              <button id="flipBackBtn" class="chip-btn" type="button">Ver capa</button>
+              <button id="resetCamBtn" class="chip-btn" type="button">Centrar</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel skin-sidebar">
+          <div class="skin-profile-row">
+            <div class="user-head" style="width:40px;height:40px;border-radius:10px">
+              <img id="skinTabHead" src="assets/brand/steve-head.png" alt="">
+            </div>
+            <div class="skin-user" style="min-width:0;flex:1">
+              <strong id="skinTabName">Jugador</strong>
+              <span id="skinTabSource">Skin por defecto</span>
+            </div>
+            <span id="skinTabBadge" class="tier-badge">OFFLINE</span>
+          </div>
+
+          <div class="skin-sec">
+            <div class="setting-label">Modelo de brazos</div>
+            <div class="seg-group seg-full">
+              <button id="modelDefaultBtn" class="seg-btn active" type="button" data-model="default">Clásico</button>
+              <button id="modelSlimBtn" class="seg-btn" type="button" data-model="slim">Slim (Alex)</button>
+            </div>
+          </div>
+
+          <div class="skin-sec">
+            <div class="setting-label-row">
+              <span class="setting-label">Capa</span>
+              <span id="capeStatusText" class="setting-hint">Sin capa</span>
+            </div>
+            <div class="seg-group seg-full">
+              <button id="backCapeBtn" class="seg-btn active" type="button" data-back="cape">Capa</button>
+              <button id="backElytraBtn" class="seg-btn" type="button" data-back="elytra">Élitros</button>
+            </div>
+            <label class="toggle-row" style="padding:8px 11px">
+              <span class="setting-label" style="font-size:12px">Mostrar capa</span>
+              <input id="showCapeToggle" type="checkbox" checked>
+            </label>
+            <div class="skin-btn-row">
+              <button id="uploadCapeBtn" class="btn-secondary" type="button">Subir capa</button>
+              <button id="resetCapeBtn" class="btn-secondary" type="button">Quitar</button>
+            </div>
+          </div>
+
+          <div class="skin-sec" style="margin-top:auto">
+            <div class="setting-label">Archivo de skin (.png)</div>
+            <p class="setting-hint">Se carga automáticamente la de tu cuenta Mojang o puedes subir tu propia skin 64×64.</p>
+            <button id="uploadSkinTabBtn" class="btn-gold" type="button">Subir skin (.png)</button>
+            <button id="resetSkinTabBtn" class="btn-secondary" type="button">Restablecer a Mojang</button>
+            <div id="skinTabMsg" class="setting-hint"></div>
+          </div>
+        </aside>
       </section>
     </main>
 
@@ -359,6 +456,7 @@
 
   <div id="toast" class="toast"></div>
 
+  <script src="assets/vendor/skinview3d.bundle.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

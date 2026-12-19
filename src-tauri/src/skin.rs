@@ -11,7 +11,17 @@ use std::path::Path;
 pub struct SkinPayload {
     pub head: String,
     pub body: String,
+    pub raw_skin: String,
+    pub cape: Option<String>,
+    pub model: String,  // "default" | "slim"
     pub source: String, // "premium" | "custom" | "default"
+    pub cape_source: String, // "mojang" | "custom" | "none"
+}
+
+struct MojangTextures {
+    skin_url: Option<String>,
+    skin_model: String,
+    cape_url: Option<String>,
 }
 
 fn to_data_uri(img: &RgbaImage) -> Result<String, String> {
@@ -65,7 +75,32 @@ fn render_body(tex: &RgbaImage, scale: u32) -> RgbaImage {
     resize(&canvas, 16 * scale, 32 * scale, FilterType::Nearest)
 }
 
-async fn fetch_mojang_skin(client: &Client, uuid_str: &str) -> Option<RgbaImage> {
+fn parse_mojang_textures_value(tex_b64: &str) -> Option<MojangTextures> {
+    let decoded = STANDARD.decode(tex_b64).ok()?;
+    let tex_json: serde_json::Value = serde_json::from_slice(&decoded).ok()?;
+    let skin_obj = tex_json.pointer("/textures/SKIN");
+    let skin_url = skin_obj
+        .and_then(|s| s.get("url"))
+        .and_then(|v| v.as_str())
+        .map(|s| s.to_string());
+    let skin_model = skin_obj
+        .and_then(|s| s.pointer("/metadata/model"))
+        .and_then(|v| v.as_str())
+        .filter(|m| *m == "slim")
+        .unwrap_or("default")
+        .to_string();
+    let cape_url = tex_json
+        .pointer("/textures/CAPE/url")
+        .and_then(|v| v.as_str())
+        .map(|s| s.to_string());
+    Some(MojangTextures {
+        skin_url,
+        skin_model,
+        cape_url,
+    })
+}
+
+async fn fetch_mojang_textures(client: &Client, uuid_str: &str) -> Option<MojangTextures> {
     let clean = uuid_str.replace('-', "");
     if clean.len() < 16 {
         return None;
@@ -85,15 +120,12 @@ async fn fetch_mojang_skin(client: &Client, uuid_str: &str) -> Option<RgbaImage>
         .find(|p| p.get("name").and_then(|n| n.as_str()) == Some("textures"))?
         .get("value")?
         .as_str()?;
-    let decoded = STANDARD.decode(tex_b64).ok()?;
-    let tex_json: serde_json::Value = serde_json::from_slice(&decoded).ok()?;
-    let skin_url = tex_json
-        .get("textures")?
-        .get("SKIN")?
-        .get("url")?
-        .as_str()?;
-    let img_bytes = client.get(skin_url).send().await.ok()?.bytes().await.ok()?;
-    image::load_from_memory(&img_bytes).ok().map(|i| i.to_rgba8())
+    parse_mojang_textures_value(tex_b64)
+}
+
+async fn download_rgba(client: &Client, url: &str) -> Option<RgbaImage> {
+    let bytes = client.get(url).send().await.ok()?.bytes().await.ok()?;
+    image::load_from_memory(&bytes).ok().map(|i| i.to_rgba8())
 }
 
 fn default_steve() -> RgbaImage {
@@ -109,28 +141,97 @@ pub async fn resolve_skin_payload(
     uuid_str: Option<&str>,
     is_premium: bool,
 ) -> SkinPayload {
-    let custom_path = game_dir.join("skin.png");
-    let (tex, source) = if custom_path.exists() {
-        match image::open(&custom_path) {
-            Ok(im) => (im.to_rgba8(), "custom"),
-            Err(_) => (default_steve(), "default"),
-        }
-    } else if is_premium {
+    let custom_skin = game_dir.join("skin.png");
+    let custom_cape = game_dir.join("cape.png");
+
+    let mojang_meta = if is_premium {
         if let Some(u) = uuid_str {
-            match fetch_mojang_skin(client, u).await {
-                Some(im) => (im, "premium"),
-                None => (default_steve(), "default"),
-            }
+            fetch_mojang_textures(client, u).await
         } else {
-            (default_steve(), "default")
+            None
         }
     } else {
-        (default_steve(), "default")
+        None
     };
+
+    // Resolve skin texture
+    let (tex, model, source) = if custom_skin.exists() {
+        match image::open(&custom_skin) {
+            Ok(im) => (im.to_rgba8(), "default".to_string(), "custom"),
+            Err(_) => (default_steve(), "default".to_string(), "default"),
+        }
+    } else if let Some(ref meta) = mojang_meta {
+        if let Some(ref url) = meta.skin_url {
+            match download_rgba(client, url).await {
+                Some(im) => (im, meta.skin_model.clone(), "premium"),
+                None => (default_steve(), "default".to_string(), "default"),
+            }
+        } else {
+            (default_steve(), "default".to_string(), "default")
+        }
+    } else {
+        (default_steve(), "default".to_string(), "default")
+    };
+
+    // Resolve cape texture (custom cape.png > official Mojang cape)
+    let (cape_uri, cape_source) = if custom_cape.exists() {
+        match image::open(&custom_cape) {
+            Ok(im) => (to_data_uri(&im.to_rgba8()).ok(), "custom"),
+            Err(_) => (None, "none"),
+        }
+    } else if let Some(ref meta) = mojang_meta {
+        if let Some(ref url) = meta.cape_url {
+            match download_rgba(client, url).await {
+                Some(im) => (to_data_uri(&im).ok(), "mojang"),
+                None => (None, "none"),
+            }
+        } else {
+            (None, "none")
+        }
+    } else {
+        (None, "none")
+    };
+
+    let raw_skin = to_data_uri(&tex).unwrap_or_default();
 
     SkinPayload {
         head: to_data_uri(&render_head(&tex, 8)).unwrap_or_default(),
         body: to_data_uri(&render_body(&tex, 10)).unwrap_or_default(),
+        raw_skin,
+        cape: cape_uri,
+        model,
         source: source.to_string(),
+        cape_source: cape_source.to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn mojang_textures_parses_slim_skin_and_cape() {
+        let json = serde_json::json!({
+            "textures": {
+                "SKIN": {
+                    "url": "https://textures.minecraft.net/texture/skin123",
+                    "metadata": { "model": "slim" }
+                },
+                "CAPE": {
+                    "url": "https://textures.minecraft.net/texture/cape456"
+                }
+            }
+        });
+        let b64 = STANDARD.encode(json.to_string().as_bytes());
+        let parsed = parse_mojang_textures_value(&b64).expect("should parse");
+        assert_eq!(
+            parsed.skin_url.as_deref(),
+            Some("https://textures.minecraft.net/texture/skin123")
+        );
+        assert_eq!(parsed.skin_model, "slim");
+        assert_eq!(
+            parsed.cape_url.as_deref(),
+            Some("https://textures.minecraft.net/texture/cape456")
+        );
     }
 }

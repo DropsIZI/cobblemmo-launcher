@@ -354,6 +354,226 @@ input:focus-visible {
   margin-left: 2px;
 }
 
+/* Topbar nav tabs */
+.nav-tabs {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 11px;
+  background: rgba(243, 240, 255, 0.05);
+  border: 1px solid var(--border);
+}
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  transition: background 0.16s, color 0.16s;
+}
+.nav-tab:hover {
+  color: var(--ink);
+  background: rgba(243, 240, 255, 0.07);
+}
+.nav-tab.active {
+  color: var(--gold-ink);
+  background: var(--gold);
+}
+
+.tab-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ===== SKINS 3D STUDIO ===== */
+.skins-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 296px;
+  gap: 16px;
+  align-items: stretch;
+}
+.skin-stage-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px;
+  gap: 12px;
+}
+.skin-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.skin-heading {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.skin-stage-hint {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.skin-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(243, 240, 255, 0.09);
+  background:
+    radial-gradient(60% 50% at 50% 42%, rgba(248, 192, 0, 0.12), transparent 72%),
+    radial-gradient(70% 60% at 50% 95%, rgba(82, 209, 255, 0.08), transparent 68%),
+    rgba(9, 11, 17, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+}
+.skin-canvas-wrap:active {
+  cursor: grabbing;
+}
+.skin-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.skin-floor-3d {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(rgba(248, 192, 0, 0.24), transparent 72%);
+  pointer-events: none;
+}
+.skin-3d-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+.skin-3d-fallback img {
+  height: 220px;
+  image-rendering: pixelated;
+}
+.skin-controls-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.seg-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(6, 8, 13, 0.65);
+  border: 1px solid var(--border);
+}
+.seg-group.seg-full {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.seg-btn {
+  height: 29px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  transition: background 0.14s, color 0.14s;
+}
+.seg-btn:hover {
+  color: var(--ink);
+}
+.seg-btn.active {
+  background: rgba(248, 192, 0, 0.18);
+  color: var(--gold);
+}
+.seg-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.chip-btn {
+  height: 33px;
+  padding: 0 11px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: rgba(243, 240, 255, 0.05);
+  border: 1px solid var(--border);
+  transition: background 0.14s, border-color 0.14s, color 0.14s;
+}
+.chip-btn:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+.chip-btn.active {
+  color: var(--cyan);
+  border-color: rgba(82, 209, 255, 0.4);
+  background: rgba(82, 209, 255, 0.12);
+}
+
+.skin-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  min-height: 0;
+  overflow-y: auto;
+}
+.skin-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.skin-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.skin-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 84px;
+  gap: 8px;
+}
+.skin-btn-row .btn-secondary {
+  height: 34px;
+  font-size: 12px;
+}
+
 /* ===== MAIN WORKSPACE ===== */
 .main {
   position: relative;
