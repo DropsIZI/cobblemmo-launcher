@@ -1,0 +1,683 @@
+{
+  "version": "1.1.1",
+  "name": "CobbleMMO Legacy",
+  "minecraft_version": "1.21.1",
+  "fabric_loader": "0.19.3",
+  "server_host": "",
+  "server_port": 25565,
+  "updated_at": "2026-12-19T05:06:45Z",
+  "files": [
+    {
+      "path": "mods/accessories-fabric-1.1.0-beta.54+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/jtmvUHXj/versions/YZ9RWTNl/accessories-fabric-1.1.0-beta.54%2B1.21.1.jar",
+      "sha256": "5edab210a283ac66ae1126adf8f43d7f30a8bdcf54ee5fafcf127ad5ddbb0a2a",
+      "size": 1103673,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/appleskin-fabric-mc1.21-3.0.6.jar",
+      "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/b5ZiCjAr/appleskin-fabric-mc1.21-3.0.6.jar",
+      "sha256": "9a19cec1294b1bc708392a08e6926dcb85d7378ec5ad909a4b6fcb8bc3bfeaa2",
+      "size": 1082585,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/architectury-13.0.12-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/WklfM1A0/architectury-13.0.12-fabric.jar",
+      "sha256": "6caac47b3cdae0bcc6ccfbe31dbecc87dab5f43ac461a87f21c63498e8e90ca5",
+      "size": 600949,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/AsyncParticles-21.1.4.14+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/c3onkd5k/versions/3Svh1w9H/AsyncParticles-21.1.4.14%2B1.21.1.jar",
+      "sha256": "f5a113296288f3e9b04726f1e4ee0bce82f6dde22db216d9a511e85f501fed56",
+      "size": 1335239,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/athena-fabric-1.21.1-4.0.6.jar",
+      "url": "https://cdn.modrinth.com/data/b1ZV3DIJ/versions/JfyYsWKP/athena-fabric-1.21.1-4.0.6.jar",
+      "sha256": "e17aad84c690ac4e46300a4180b3ae4077ffa4f526dbc82d117afbbff4ee83e4",
+      "size": 88425,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/ATM x MSD [v5.0].jar",
+      "url": "https://cdn.modrinth.com/data/odZZdRCE/versions/qCn31XSy/ATM%20x%20MSD%20%5Bv5.0%5D.jar",
+      "sha256": "e8a06739e188aa517ccb8d86f4d5e41a0816a7244d5c17bfcb7c948232b0b42f",
+      "size": 7745957,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/awcapi-fabric-1.21.1-1.0.3.jar",
+      "url": "https://cdn.modrinth.com/data/UtjdGsKV/versions/FyxkZdS6/awcapi-fabric-1.21.1-1.0.3.jar",
+      "sha256": "fd69d8a5493f6a4664c320a56331b8bac5aeb01d7d9462a2da2148dcce6b7017",
+      "size": 695083,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/BadOptimizations-3.0.1-1.20.6-1.21.8.jar",
+      "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/vMfAKInY/BadOptimizations-3.0.1-1.20.6-1.21.8.jar",
+      "sha256": "383006ac08cbe11ca778e5bc0eefbc651523e54977f4cae2de2328e1ec9137aa",
+      "size": 122050,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/BetterThirdPerson-Fabric-1.21-1.9.0.jar",
+      "url": "https://cdn.modrinth.com/data/G1s2WpNo/versions/QZTn8cTa/BetterThirdPerson-Fabric-1.21-1.9.0.jar",
+      "sha256": "f9ec9dc6508b20d32a3c770ecc77641e8f87c98e298d58e2757a6ef14abbb457",
+      "size": 52188,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/cinematiczoom-1.21.1-1.4.jar",
+      "url": "https://cdn.modrinth.com/data/LBKcRJTu/versions/xE0TVPkg/cinematiczoom-1.21.1-1.4.jar",
+      "sha256": "6c6769d1d0a23432d355e8d6b44c4263834810be4ddcb2c217228e759aa7cc7c",
+      "size": 295285,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/cloth-config-15.0.166-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/cJ3qekXn/cloth-config-15.0.166-fabric.jar",
+      "sha256": "3ddd4363fc38e024253a70ed838cc38f9cb5fff351498eabe29908c6dd0bce65",
+      "size": 1157952,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/CobbleDollars-fabric-2.0.0+Beta-6.1+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/s7N7AsqL/versions/NQdxKsW7/CobbleDollars-fabric-2.0.0%2BBeta-6.1%2B1.21.1.jar",
+      "sha256": "a007523e2dd8c6f47edc914d33d26ad0a860a0124038e1ec6303a593a919c1b4",
+      "size": 500815,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/CobbleFurnies-Fabric-1.21.1-1.2.1.jar",
+      "url": "https://cdn.modrinth.com/data/AXY1OO9m/versions/yKsrxgkQ/CobbleFurnies-Fabric-1.21.1-1.2.1.jar",
+      "sha256": "e28eb53a849237c493963c4996a33b8a09f0ef0449a08268ad2c80f7dbe6d991",
+      "size": 2519324,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/Cobblemon-fabric-1.8.4+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/MdwFAVRL/versions/PdOzYHKU/Cobblemon-fabric-1.8.4%2B1.21.1.jar",
+      "sha256": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+      "size": 139966403,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/cobblemon_quests-reloaded-[1.21.1]-fabric-2.0.2+1.8.jar",
+      "url": "https://cdn.modrinth.com/data/agTMcrPN/versions/PbEpZg8L/cobblemon_quests-reloaded-%5B1.21.1%5D-fabric-2.0.2%2B1.8.jar",
+      "sha256": "8286cb7c130fdece153aab3d0dced6e5aae6b3553338cc926f52e10203888b6c",
+      "size": 2964794,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/cobblenav-fabric-2.4.4.jar",
+      "url": "https://cdn.modrinth.com/data/bI8Nt3uA/versions/iETQy9nS/cobblenav-fabric-2.4.4.jar",
+      "sha256": "1d04e5e2862b4fe8f4c429092e35c6202148be7fbceaa4f239bfa66e6c2680e1",
+      "size": 1186301,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/Cobbreeding-fabric-2.4.1.jar",
+      "url": "https://cdn.modrinth.com/data/ItmVb4zY/versions/QEX1BKMf/Cobbreeding-fabric-2.4.1.jar",
+      "sha256": "25c512ea59891c5873e54c4606e71324314017eb9233d670ae23d0f12fb9f63d",
+      "size": 477771,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/Controlling-fabric-1.21.1-19.0.7.jar",
+      "url": "https://cdn.modrinth.com/data/xv94TkTM/versions/MlF11VHz/Controlling-fabric-1.21.1-19.0.7.jar",
+      "sha256": "152fae24e4a1fccf11f27c2feddba113a81592f24f016736b5fbecf63fd69ad4",
+      "size": 83680,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/CraftTweaker-fabric-1.21.1-21.0.38.jar",
+      "url": "https://cdn.modrinth.com/data/Xg35A4rS/versions/TvJixPvk/CraftTweaker-fabric-1.21.1-21.0.38.jar",
+      "sha256": "0232ca9d69713f366eecec58838772848d969028b6bfe283cde86ac712ede361",
+      "size": 4178419,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/CreativeCore_FABRIC_v2.13.54_mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/Ise84NW9/CreativeCore_FABRIC_v2.13.54_mc1.21.1.jar",
+      "sha256": "810f00498accd2e95ff2263055b1e86c7ef1e93ab778cdc48eb91e7113b1e2ba",
+      "size": 1257310,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/diorama-0.13.0+1.21-1.21.1.jar",
+      "url": "https://github.com/DropsIZI/cobblemmo-modpack/releases/download/modpack-extras/diorama-0.13.0+1.21-1.21.1.jar",
+      "sha256": "27333832f2cc0ad97773ee560994f37e0e5a1a8f6ee131fbc8662860a6a5b464",
+      "size": 2227824,
+      "source": "release"
+    },
+    {
+      "path": "mods/disablebreeding-fabric-1.21.1-1.0.jar",
+      "url": "https://cdn.modrinth.com/data/hhi1jMm5/versions/gkD46Eei/disablebreeding-fabric-1.21.1-1.0.jar",
+      "sha256": "43dec89ae050e8323bee9d6825e00d739c6bc1bba972c2a88854148936174956",
+      "size": 18993,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/easy_npc-fabric-1.21.1-7.22.2.jar",
+      "url": "https://cdn.modrinth.com/data/Epm6R3P2/versions/sjXFjTMw/easy_npc-fabric-1.21.1-7.22.2.jar",
+      "sha256": "b5745f95f811cca4bdde1c3d40c7f84311e62673874d5925a067636d6becc76d",
+      "size": 3188494,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/easy_npc_bundle-fabric-1.21.1-7.22.2.jar",
+      "url": "https://cdn.modrinth.com/data/CgGEe1h3/versions/Fu8JHgTj/easy_npc_bundle-fabric-1.21.1-7.22.2.jar",
+      "sha256": "c13538217ce2517b2724127e9d29df6db70446d4ffc28b4a02bde693178e2683",
+      "size": 25260,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/easy_npc_config_ui-fabric-1.21.1-7.22.2.jar",
+      "url": "https://cdn.modrinth.com/data/uTGjf7vA/versions/tJ8FY6UV/easy_npc_config_ui-fabric-1.21.1-7.22.2.jar",
+      "sha256": "dfaeeb5b466b2f81be95413525068d602a6bb14c4cc02baad969f7ca9a9f53b8",
+      "size": 1043080,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/easynpc-x-ftb-quests-compat-fabric-1.21.1-1.0.2.jar",
+      "url": "https://cdn.modrinth.com/data/tJfPbrsT/versions/zfpu1AIb/easynpc-x-ftb-quests-compat-fabric-1.21.1-1.0.2.jar",
+      "sha256": "c3fc29d51dac62ddbe40c4d6d918abe0071bbb2f1f9e79df49b96987fb684845",
+      "size": 66220,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/emotecraft-for-MC1.21.1-2.4.12-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/pZ2wrerK/versions/daqt5qcK/emotecraft-for-MC1.21.1-2.4.12-fabric.jar",
+      "sha256": "633a77711f650dbf0bd071a43c086b7946d6e117b28ac1a414d038ea7b339f7c",
+      "size": 863362,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/enhancedblockentities-0.10.2+1.21.jar",
+      "url": "https://cdn.modrinth.com/data/OVuFYfre/versions/HBZAPs3u/enhancedblockentities-0.10.2%2B1.21.jar",
+      "sha256": "61396ddd5990ae8177165492067c4b02e2ebacbd7be3e97eb37a46aae13c9679",
+      "size": 201157,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/entityculling-fabric-1.12.3-mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/THpz6wLh/entityculling-fabric-1.12.3-mc1.21.1.jar",
+      "sha256": "6bb30c1998c26563ba8b95cdc191cda8490a941c823149c4300a363353ae5175",
+      "size": 1536680,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/fabric-api-0.116.19+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/xAFIszFy/fabric-api-0.116.19%2B1.21.1.jar",
+      "sha256": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+      "size": 2453994,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
+      "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar",
+      "sha256": "d26682a52384a51f63d5e052e62d18629c4465edaa39a6d2d094046a3add277b",
+      "size": 8344584,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/fast-ip-ping-v1.0.13-mc1.21.1-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/9mtu0sUO/versions/2mnTqHwL/fast-ip-ping-v1.0.13-mc1.21.1-fabric.jar",
+      "sha256": "90cd61a052246f9e800a38af9662a42eaee8c2f88cbff4ee84238e0f761f2e2d",
+      "size": 10203,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/ferritecore-7.0.3-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/sOzRw3CG/ferritecore-7.0.3-fabric.jar",
+      "sha256": "98c3ab1d5aab8f14b5d082d3f1a467727fd335f02d124555c94339761c4c18f2",
+      "size": 123450,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar",
+      "url": "https://cdn.modrinth.com/data/ohNO6lps/versions/N5qzq0XV/ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar",
+      "sha256": "2e3a8f0e3bda85a7d722720e7ce879cbd9d028d9395c6fc224d329b3c982d9b1",
+      "size": 633065,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/ftb-chunks-fabric-2101.1.25.jar",
+      "url": "https://github.com/DropsIZI/cobblemmo-modpack/releases/download/modpack-extras/ftb-chunks-fabric-2101.1.25.jar",
+      "sha256": "09579253c902ba874d2499215ac19735e6fd0140b1666ff369d345a768455a0d",
+      "size": 662660,
+      "source": "release"
+    },
+    {
+      "path": "mods/ftb-essentials-fabric-2101.1.10.jar",
+      "url": "https://github.com/DropsIZI/cobblemmo-modpack/releases/download/modpack-extras/ftb-essentials-fabric-2101.1.10.jar",
+      "sha256": "9e85afd6a77ed7aaae770d6d3e019fcc753c0e286aa6328558b03bf0c66ca12e",
+      "size": 215730,
+      "source": "release"
+    },
+    {
+      "path": "mods/ftb-library-fabric-2101.1.41.jar",
+      "url": "https://github.com/DropsIZI/cobblemmo-modpack/releases/download/modpack-extras/ftb-library-fabric-2101.1.41.jar",
+      "sha256": "90b235dd66d810db0549f1a18ad2676499568ed928609945a415a2ccba36d04a",
+      "size": 1704639,
+      "source": "release"
+    },
+    {
+      "path": "mods/ftb-quests-fabric-2101.1.41.jar",
+      "url": "https://github.com/DropsIZI/cobblemmo-modpack/releases/download/modpack-extras/ftb-quests-fabric-2101.1.41.jar",
+      "sha256": "af6e0afef20bd1582b908d4f08da41ff9f48ca454f96e7277f36e1af63febf0d",
+      "size": 1744751,
+      "source": "release"
+    },
+    {
+      "path": "mods/ftb-teams-fabric-2101.1.12.jar",
+      "url": "https://github.com/DropsIZI/cobblemmo-modpack/releases/download/modpack-extras/ftb-teams-fabric-2101.1.12.jar",
+      "sha256": "1794b629211d0481ac8ae53ebfe1641bf7010e86d145addebe5b44ffc5d75ec9",
+      "size": 303993,
+      "source": "release"
+    },
+    {
+      "path": "mods/ftb-xmod-compat-fabric-21.1.15.jar",
+      "url": "https://github.com/DropsIZI/cobblemmo-modpack/releases/download/modpack-extras/ftb-xmod-compat-fabric-21.1.15.jar",
+      "sha256": "66001a94257c11f0d33bdb8a4b336e9158b55a3c10b9852a9800dc72ee17ecc3",
+      "size": 119886,
+      "source": "release"
+    },
+    {
+      "path": "mods/fusion-1.3.17-fabric-mc1.21.jar",
+      "url": "https://cdn.modrinth.com/data/p19vrgc2/versions/utBaG01R/fusion-1.3.17-fabric-mc1.21.jar",
+      "sha256": "fed9d0eacc518eec7a0036d03fa7bce9ca2f3a81ab9465a6bacd5060007fb535",
+      "size": 915981,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/fzzy_config-0.7.7+1.21.jar",
+      "url": "https://cdn.modrinth.com/data/hYykXjDp/versions/zFccjYag/fzzy_config-0.7.7%2B1.21.jar",
+      "sha256": "8183d6bf61e2b222bd628e0d3f6a01da50839244054e27ba4532e1768d709b8f",
+      "size": 2387721,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/geckolib-fabric-1.21.1-4.9.6.jar",
+      "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/RqHzSFlo/geckolib-fabric-1.21.1-4.9.6.jar",
+      "sha256": "e43820bb3e833aa04d7ceeedbb577e7d09402494920dceb1c782ad5ebb64da8b",
+      "size": 669054,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/Iceberg-1.21.1-fabric-1.3.3.jar",
+      "url": "https://cdn.modrinth.com/data/5faXoLqX/versions/MCZ22wpI/Iceberg-1.21.1-fabric-1.3.3.jar",
+      "sha256": "e44cb919ea18b0515aa0de604a2355e9ec2bebc4c4e60b2b61281ea019cd252a",
+      "size": 411216,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/ImmediatelyFast-Fabric-1.6.15+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/aLnBqxFW/ImmediatelyFast-Fabric-1.6.15%2B1.21.1.jar",
+      "sha256": "9c391f0864caf9083cac98e44b1ab6235e45fbf340efda5ba75e0a21929d05d5",
+      "size": 342235,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/iris-fabric-1.8.14-beta.1+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/bAo1Qhte/iris-fabric-1.8.14-beta.1%2Bmc1.21.1.jar",
+      "sha256": "0ceb694040b4628bf3fa02286cfe5f0db833195669ab07f8caa4001359763eff",
+      "size": 2791343,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/Ixeris-4.7.1+1.21.1-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/p8RJPJIC/versions/7ipPUFsF/Ixeris-4.7.1%2B1.21.1-fabric.jar",
+      "sha256": "46083ec61865fb50b457fb2015170b27b48327bef7da76d602dba3d815cc9962",
+      "size": 785566,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/Jade-1.21.1-Fabric-15.10.6.jar",
+      "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/adpNvTZS/Jade-1.21.1-Fabric-15.10.6.jar",
+      "sha256": "fb834cc77804a6f509690c54b4af56305ce7a7f3171f8616310710f0af1f673a",
+      "size": 740746,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/JadeAddons-1.21.1-Fabric-6.0.3.jar",
+      "url": "https://cdn.modrinth.com/data/fThnVRli/versions/xtWiiv5X/JadeAddons-1.21.1-Fabric-6.0.3.jar",
+      "sha256": "a0657caaea70de48a70fc29394b64cddc5b93bd0517a52691ac5907a632eba1f",
+      "size": 39917,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/jei-1.21.1-fabric-19.76.1.484.jar",
+      "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/VCxABAyw/jei-1.21.1-fabric-19.76.1.484.jar",
+      "sha256": "5d39ca877a54e5dc647faa8482bdd4270fc6de3038a71e46f6ca71ff3cebacff",
+      "size": 7141160,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/JeiTweaker-fabric-1.21.1-8.0.jar",
+      "url": "https://github.com/DropsIZI/cobblemmo-modpack/releases/download/modpack-extras/JeiTweaker-fabric-1.21.1-8.0.jar",
+      "sha256": "11737441da7d7a05f1b4279a4cf3bdc68f0eab945240e9e739689ed3d3083579",
+      "size": 121239,
+      "source": "release"
+    },
+    {
+      "path": "mods/krypton-0.2.8.jar",
+      "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/Acz3ttTp/krypton-0.2.8.jar",
+      "sha256": "94f195819b24e5da64effdc9da15cdd84836cc75e8ff0fd098bab6bc2f49e3fe",
+      "size": 161045,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/language-reload-1.7.6+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/uLbm7CG6/versions/lLMGPiZe/language-reload-1.7.6%2B1.21.1.jar",
+      "sha256": "6431706e6243897c8b2aa8f4de7180037ee86110a865a5d48ee1a292d604a6af",
+      "size": 75091,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/lithium-fabric-0.15.4+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/N08Z8wog/lithium-fabric-0.15.4%2Bmc1.21.1.jar",
+      "sha256": "92329d98c57f5a22091a0adb509fdb1d60113a5602c708b799b13134bad13baa",
+      "size": 797454,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/mega_showdown-fabric-1.4+1.8.4+1.21.1-release.jar",
+      "url": "https://cdn.modrinth.com/data/SszvX85I/versions/ZyP6pGGc/mega_showdown-fabric-1.4%2B1.8.4%2B1.21.1-release.jar",
+      "sha256": "15d7dd9b713e14d9533962267996de6fed897800ce4294af11b0c3157d725661",
+      "size": 20276173,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/mezz_config-1.21.1-fabric-0.7.4.jar",
+      "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/TWw1tFoF/mezz_config-1.21.1-fabric-0.7.4.jar",
+      "sha256": "f35ac92ee9ea7e3b197cfcc03c4ad25d8a0164e07974d63b02d94058b263b34e",
+      "size": 395153,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/mezz_config_gui-1.21.1-fabric-mc1.21.1-0.7.1.jar",
+      "url": "https://cdn.modrinth.com/data/BOHUKqOz/versions/2KSun115/mezz_config_gui-1.21.1-fabric-mc1.21.1-0.7.1.jar",
+      "sha256": "e3c3f0cc4e2af29c8426d57223c38a219caa23f7798446dc34eef898cec56acc",
+      "size": 805227,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/modernfix-fabric-5.25.1+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/NnNX8LBn/modernfix-fabric-5.25.1%2Bmc1.21.1.jar",
+      "sha256": "3ce5a9ce75066961b7fa5382692bb1387cc3536cc984b064ab7d70b97f3c674c",
+      "size": 471258,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/modmenu-11.0.5.jar",
+      "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/6lgOkclV/modmenu-11.0.5.jar",
+      "sha256": "afa55fe4e7c48560126dbe654fa9647f141bc6ffd3ce35525b65dd65d88251b5",
+      "size": 975846,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/MoreCobblemonTweaks-fabric-1.3.6.jar",
+      "url": "https://cdn.modrinth.com/data/5KWlJ2HC/versions/g4m18yE2/MoreCobblemonTweaks-fabric-1.3.6.jar",
+      "sha256": "5beac508ab5b873d51496b31957a84c347df503b95abbb9b30a4368b2120658b",
+      "size": 138044,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/moreculling-fabric-1.21.1-1.0.11.jar",
+      "url": "https://cdn.modrinth.com/data/51shyZVL/versions/zze1l7gB/moreculling-fabric-1.21.1-1.0.11.jar",
+      "sha256": "a011424fffad3780b7f7480697f8c81aa513a7622d202ea95d852de3efdb06bc",
+      "size": 333742,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/MossyLib-2.1.1+1.21.1+fabric.jar",
+      "url": "https://cdn.modrinth.com/data/ffLDUGbm/versions/5r4vn8qx/MossyLib-2.1.1%2B1.21.1%2Bfabric.jar",
+      "sha256": "d859564c6c45313139c66b1a92cedcc6365a9947a6ff352079b86b7cdf11f75b",
+      "size": 232633,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/MouseTweaks-fabric-mc1.21-2.26.jar",
+      "url": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/ylmBQ38A/MouseTweaks-fabric-mc1.21-2.26.jar",
+      "sha256": "3e9fa4800fafef616fbf1545d62f5898f55c83fbd4126ce2b48b5e0077243fc0",
+      "size": 75984,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/NoChatReports-FABRIC-1.21.1-v2.9.1.jar",
+      "url": "https://cdn.modrinth.com/data/qQyHxfxd/versions/D8K0KJXM/NoChatReports-FABRIC-1.21.1-v2.9.1.jar",
+      "sha256": "413c3952cbbf641b492bb2e47763ed7e48d1d72db0863d9d2274a74ce5269849",
+      "size": 309410,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/OctoLib-FABRIC-0.6.3.3+1.21.jar",
+      "url": "https://cdn.modrinth.com/data/RH2KUdKJ/versions/gzGvSo8t/OctoLib-FABRIC-0.6.3.3%2B1.21.jar",
+      "sha256": "5e2a27c5d0a038096cf2c6a4efaf3e206b45b58701eb7c616663040ab1cfcc43",
+      "size": 545017,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/owo-lib-0.12.15.4+1.21.jar",
+      "url": "https://cdn.modrinth.com/data/ccKDOlHs/versions/JB1fLQnc/owo-lib-0.12.15.4%2B1.21.jar",
+      "sha256": "825180ce17bc012fb450653b14df9f32479dcdd073fc3f133bb47462f5a63cec",
+      "size": 1183559,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
+      "url": "https://cdn.modrinth.com/data/c7m1mi73/versions/2C41Q8WX/packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
+      "sha256": "2979a8a3f44e5d5df4f9f6315d18c220f3debf736bb8a2c2740acdfb13bd820f",
+      "size": 46623,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/Patchouli-1.21.1-93-FABRIC.jar",
+      "url": "https://cdn.modrinth.com/data/nU0bVIaL/versions/XIjNwQkI/Patchouli-1.21.1-93-FABRIC.jar",
+      "sha256": "e47e08397078ad152a61fb95a5dfd4f86f3a3b8b21b131025d3adbfe96538c3a",
+      "size": 861256,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/placeholder-api-2.4.2+1.21.jar",
+      "url": "https://cdn.modrinth.com/data/eXts2L7r/versions/U5bhVym2/placeholder-api-2.4.2%2B1.21.jar",
+      "sha256": "c0187ee299527ac7a3e0b1e83601dcdc0de631e286fe41e6be1a75958ea8e443",
+      "size": 232325,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/Prism-1.21.1-fabric-1.0.11.jar",
+      "url": "https://cdn.modrinth.com/data/1OE8wbN0/versions/obM5d9Uv/Prism-1.21.1-fabric-1.0.11.jar",
+      "sha256": "244504f9730a6581e674b4e40ed399c5b08aa240a24aec49147338024eccbad7",
+      "size": 61661,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/rctapi-fabric-1.21.1-0.16.2-beta.jar",
+      "url": "https://cdn.modrinth.com/data/CBfM2yw7/versions/DoQNDXAU/rctapi-fabric-1.21.1-0.16.2-beta.jar",
+      "sha256": "02534113700d1ddfcdd1c1b00fdf42637413804773f8e67437a823150809bd15",
+      "size": 267864,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/rctmod-fabric-1.21.1-0.19.2-beta.jar",
+      "url": "https://cdn.modrinth.com/data/lRwTUnD7/versions/rgfBfnW9/rctmod-fabric-1.21.1-0.19.2-beta.jar",
+      "sha256": "2e3d2c61012900fcf5a957e29676269958facca593debc7a9e095138546acb0a",
+      "size": 6807725,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/rechiseled-1.3.0.1-fabric-mc1.21.jar",
+      "url": "https://cdn.modrinth.com/data/B0g2vT6l/versions/GZx9he1D/rechiseled-1.3.0.1-fabric-mc1.21.jar",
+      "sha256": "3301c3434f8c825885c543b967dc61f720b27821ae446d2a3c289de6514b60f5",
+      "size": 13682604,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/rechiseledcobblemon-1.0.2-fabric-mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/Mqaobp5i/versions/ZIush00x/rechiseledcobblemon-1.0.2-fabric-mc1.21.1.jar",
+      "sha256": "90f97f697ca5f118dac6e48a4df34bab3c5f3ebca89b03e12aa0777d26a42135",
+      "size": 1391997,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/reeses-sodium-options-fabric-2.2.9+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/Bh37bMuy/versions/LY0HYKHO/reeses-sodium-options-fabric-2.2.9%2Bmc1.21.1.jar",
+      "sha256": "ec5c0c1256ba942044c41a7b4ffc0c6f6dc0fc7f319cbcd5e3ff66b106509bb0",
+      "size": 265239,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/ScalableLux-0.1.0.1+fabric.d0d58ab-all.jar",
+      "url": "https://cdn.modrinth.com/data/Ps1zyz6x/versions/Yx1tgJMI/ScalableLux-0.1.0.1%2Bfabric.d0d58ab-all.jar",
+      "sha256": "f32ed8d825c7af90b14ab9f7bbe1293818bcf411fea104ae20d18ecde30f8387",
+      "size": 177266,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/Searchables-fabric-1.21.1-1.0.2.jar",
+      "url": "https://cdn.modrinth.com/data/fuuu3xnx/versions/tRdr8Bg3/Searchables-fabric-1.21.1-1.0.2.jar",
+      "sha256": "0b58a40a41db4a4af4ef84475b0ea330be3b18fdcac2eca68ede46d9f4df3d76",
+      "size": 79531,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/shulkerboxtooltip-fabric-5.1.9+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/2M01OLQq/versions/NSrItCES/shulkerboxtooltip-fabric-5.1.9%2B1.21.1.jar",
+      "sha256": "5f9235d61d8c6e226e7caf21c2ca1b900964a7c79f713d153fb1f5e76c9051c4",
+      "size": 379091,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/sitrusskin-1.0.0.jar",
+      "url": "https://cdn.modrinth.com/data/5oPsOSKV/versions/ZhLrr6ad/sitrusskin-1.0.0.jar",
+      "sha256": "b287e95b1278d7a24f3248e7795808157605881301632dbb8f788f188b4f09e0",
+      "size": 15206,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/smart_particles+mc1.21.1-1.01.10.jar",
+      "url": "https://cdn.modrinth.com/data/l8rWP4Tc/versions/p2inNior/smart_particles%2Bmc1.21.1-1.01.10.jar",
+      "sha256": "42380961a313ac77ce62d223b2f59b3375f5c5a3507cd033d712ea6127cef78e",
+      "size": 50316,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/sodium-extra-fabric-0.9.7+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/PtjYWJkn/versions/UsLjElKS/sodium-extra-fabric-0.9.7%2Bmc1.21.1.jar",
+      "sha256": "384d2f6daa57aa3734c8e14c00705a437582ff043d44fe07c0769f1584ec2514",
+      "size": 492969,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/sodium-fabric-0.8.15+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/P6SEPTir/sodium-fabric-0.8.15%2Bmc1.21.1.jar",
+      "sha256": "242208ce6717cc0e1a6b5ea0b920d5db8f44daeefa5b6983b7db2b5905a803f9",
+      "size": 1578370,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/supermartijn642configlib-1.1.8-fabric-mc1.21.jar",
+      "url": "https://cdn.modrinth.com/data/LN9BxssP/versions/euSlaAtA/supermartijn642configlib-1.1.8-fabric-mc1.21.jar",
+      "sha256": "63a29f2acf4be2c5ca89a81a046c1100111ad2865d9638f638e27ca161e7211c",
+      "size": 206993,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/supermartijn642corelib-1.1.28-fabric-mc1.21.jar",
+      "url": "https://cdn.modrinth.com/data/rOUBggPv/versions/xE8XjsdS/supermartijn642corelib-1.1.28-fabric-mc1.21.jar",
+      "sha256": "217d99edf97faa2d3bb559f86f1aa4a7a1cf111b679b189ef40eebdd93dc5be2",
+      "size": 654018,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/tbcs-fabric-1.21.1-0.15.0-beta.jar",
+      "url": "https://cdn.modrinth.com/data/NApIzVVy/versions/38O58pij/tbcs-fabric-1.21.1-0.15.0-beta.jar",
+      "sha256": "eb875fb4d8863fd5852757cefd58bb4d2318051031bfcf63d13c88db10d7c07b",
+      "size": 80800,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/threadtweak-fabric-0.1.5+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/vSEH1ERy/versions/F4sjmsi3/threadtweak-fabric-0.1.5%2Bmc1.21.1.jar",
+      "sha256": "d5c0b0f5014b2ab729b820ad17acab7ce7f51b6dd72a5655839b31f6a2394682",
+      "size": 144270,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/togglenametags-2.1.1.jar",
+      "url": "https://cdn.modrinth.com/data/qFlNttam/versions/NUcBNQea/togglenametags-2.1.1.jar",
+      "sha256": "ee7ec8014a054bbf729c2f151836ebb3c1c0242650517b53e2e918ce7f3e6891",
+      "size": 15505,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/Too Many Entities 1.21.1 Fabric v1.2.0.jar",
+      "url": "https://cdn.modrinth.com/data/BvnRxzIF/versions/LIr36rRw/Too%20Many%20Entities%201.21.1%20Fabric%20v1.2.0.jar",
+      "sha256": "3d3a6d57b69237492a635d006564bb0eaf33e2bebb9f6859e43bf92ba4f6d788",
+      "size": 73633,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/TooManyPlayers-1.21-1.1.5.jar",
+      "url": "https://cdn.modrinth.com/data/KPVN4aiJ/versions/8M7dCAf8/TooManyPlayers-1.21-1.1.5.jar",
+      "sha256": "4788c1dee9c02f4e789bc580fee03fdff901712a7708dec22dd1bcec940bf23a",
+      "size": 481854,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/vanillin-fabric-1.21.1-1.1.3.jar",
+      "url": "https://cdn.modrinth.com/data/6qTrsXCy/versions/JvVNmEal/vanillin-fabric-1.21.1-1.1.3.jar",
+      "sha256": "7552ea4b234b8bc5ddb49a2244270cc639cf14851233f480ab088bb87f93ab25",
+      "size": 872000,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/vcinteraction-fabric-1.21.1-1.0.8.jar",
+      "url": "https://cdn.modrinth.com/data/qsSP2ZZ0/versions/4m0Fd6Fa/vcinteraction-fabric-1.21.1-1.0.8.jar",
+      "sha256": "692ff228cdd397e5690f09881704b6c11e655b609dd0b17fc0a99846dc232a24",
+      "size": 449735,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/vmp-fabric-mc1.21.1-0.2.0+beta.7.172-all.jar",
+      "url": "https://cdn.modrinth.com/data/wnEe9KBa/versions/VmlY7QTx/vmp-fabric-mc1.21.1-0.2.0%2Bbeta.7.172-all.jar",
+      "sha256": "97a35a4388b1e7cd5325983b1e3f5f72fe7460367ef5755ae9fc9785c2930803",
+      "size": 433667,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/voicechat-fabric-1.21.1-2.6.22.jar",
+      "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/VS5X7jZd/voicechat-fabric-1.21.1-2.6.22.jar",
+      "sha256": "972a01592f670aa57f2dc2e3587a656b798106037468c61e4bfb49eba7d6ae36",
+      "size": 5369475,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/xaerominimap-fabric-1.21.1-26.6.0.jar",
+      "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/W4dcLcUs/xaerominimap-fabric-1.21.1-26.6.0.jar",
+      "sha256": "86bdc4282a73ed55e6a4903a7ba65940a6aed20404f7ab7c96f8d94078accd1b",
+      "size": 2234556,
+      "source": "modrinth"
+    },
+    {
+      "path": "mods/zamega-fabric-1.8.2+1.8.2.jar",
+      "url": "https://cdn.modrinth.com/data/2V1Y86sc/versions/CBalGwUD/zamega-fabric-1.8.2%2B1.8.2.jar",
+      "sha256": "816bdfad0324472535202f257b0aca9171432178766860ca5842904e817e65d4",
+      "size": 896936,
+      "source": "modrinth"
+    },
+    {
+      "path": "resourcepacks/E19 Cobblemon Minimap Icons.zip",
+      "url": "https://cdn.modrinth.com/data/Va3BanZa/versions/nBMLgN1L/E19%20Cobblemon%20Minimap%20Icons.zip",
+      "sha256": "71fa172352489b80ef3d8332bb7b38908554da564c668f30e0240ca9f7e39cfa",
+      "size": 48998223,
+      "source": "modrinth"
+    }
+  ]
+}

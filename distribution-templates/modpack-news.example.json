@@ -1,0 +1,22 @@
+[
+  {
+    "tag": "LANZAMIENTO",
+    "date": "Dic 2026",
+    "title": "Nuevo Launcher en Rust",
+    "text": "CobbleMMO Network estrena launcher nativo en Rust + Tauri 2: ligero, veloz y con auto-actualización de clientes.",
+    "body": [
+      "El nuevo launcher está construido en Rust y descarga los mods de terceros directamente desde el CDN oficial de Modrinth.",
+      "Cada vez que se compila un nuevo jar cliente de cobblemmo-client o cobblemmo-ruleta-client, se sincroniza solo antes de entrar al juego."
+    ]
+  },
+  {
+    "tag": "MODOS",
+    "date": "LEGACY & GLITCH",
+    "title": "Prepárate para Legacy y Glitch",
+    "text": "Regiones, PokePad, Ruleta de eventos y clasificatorias en Legacy. Glitch llegará próximamente en modo hardcore.",
+    "body": [
+      "En CobbleMMO Network entran cuentas premium y no premium.",
+      "Únete a nuestro Discord oficial (discord.gg/5XY9MJxad) para enterarte de la apertura y eventos."
+    ]
+  }
+]

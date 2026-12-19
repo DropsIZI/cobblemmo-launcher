@@ -1,0 +1,77 @@
+# Copiar como .github/workflows/update-client-manifest.yml dentro de DropsIZI/cobblemmo-modpack
+# Recibe los eventos `client-mod-updated` de cobblemmo-client y cobblemmo-ruleta y actualiza
+# atómicamente manifests/client_mods.json (sin conflictos si ambos compilan a la vez).
+
+name: update-client-manifest
+
+on:
+  repository_dispatch:
+    types: [client-mod-updated]
+
+concurrency:
+  group: client-manifest-update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update manifests/client_mods.json
+        env:
+          MOD_ID: ${{ github.event.client_payload.id }}
+          FILENAME: ${{ github.event.client_payload.filename }}
+          URL: ${{ github.event.client_payload.url }}
+          SHA256: ${{ github.event.client_payload.sha256 }}
+          SIZE: ${{ github.event.client_payload.size }}
+          VERSION: ${{ github.event.client_payload.version }}
+          UPDATED_AT: ${{ github.event.client_payload.updated_at }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+
+          mod_id = os.environ["MOD_ID"]
+          filename = os.environ["FILENAME"]
+          if "-server" in filename.lower() or "ruleta-server" in filename.lower():
+              print("BLOQUEADO: no se permiten jars server en client_mods.json")
+              sys.exit(1)
+
+          p = Path("manifests/client_mods.json")
+          p.parent.mkdir(parents=True, exist_ok=True)
+          if p.exists():
+              data = json.loads(p.read_text(encoding="utf-8"))
+          else:
+              data = {"updated_at": "", "mods": []}
+
+          entry = {
+              "id": mod_id,
+              "path": f"mods/{filename}",
+              "url": os.environ["URL"],
+              "sha256": os.environ["SHA256"],
+              "size": int(os.environ["SIZE"]),
+              "source": "client",
+              "version": os.environ["VERSION"],
+              "updated_at": os.environ["UPDATED_AT"],
+          }
+
+          mods = [m for m in data.get("mods", []) if m.get("id") != mod_id]
+          mods.append(entry)
+          mods.sort(key=lambda x: x["id"])
+
+          data["updated_at"] = os.environ["UPDATED_AT"]
+          data["mods"] = mods
+          p.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+
+      - name: Commit and push manifest
+        run: |
+          git config user.name "cobblemmo-bot"
+          git config user.email "bot@cobblemmo.net"
+          git add manifests/client_mods.json
+          git diff --cached --quiet || git commit -m "chore(client): actualizar ${{ github.event.client_payload.id }} (${{ github.event.client_payload.version }})"
+          git push

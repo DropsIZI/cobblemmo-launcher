@@ -1,0 +1,63 @@
+name: build-windows
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-tauri:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Tauri CLI
+        run: npm install
+
+      - name: Build CobbleMMO Launcher (Windows NSIS + EXE)
+        env:
+          COBBLEMMO_MS_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+        run: npx tauri build
+
+      - name: Copy installer with friendly filename
+        shell: pwsh
+        run: |
+          $nsis = Get-ChildItem "src-tauri/target/release/bundle/nsis/*-setup.exe" | Select-Object -First 1
+          if (-not $nsis) { throw "No se encontró el instalador NSIS" }
+          New-Item -ItemType Directory -Force -Path "dist-release" | Out-Null
+          Copy-Item $nsis.FullName "dist-release/CobbleMMO-Launcher-Setup.exe" -Force
+          Copy-Item "src-tauri/target/release/cobblemmo-launcher.exe" "dist-release/CobbleMMO-Launcher-Portable.exe" -Force
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CobbleMMO-Launcher-Windows
+          path: dist-release/*
+          if-no-files-found: error
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist-release/*

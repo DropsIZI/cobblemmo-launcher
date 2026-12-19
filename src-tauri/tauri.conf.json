@@ -1,0 +1,56 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CobbleMMO Launcher",
+  "version": "2.0.0",
+  "identifier": "net.cobblemmo.launcher",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "CobbleMMO Network Launcher",
+        "width": 1240,
+        "height": 720,
+        "minWidth": 1000,
+        "minHeight": 620,
+        "resizable": true,
+        "decorations": false,
+        "center": true,
+        "backgroundColor": "#0b0d12",
+        "visible": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' data: blob:; img-src 'self' data: blob: https: http:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https: http:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["Spanish", "English"],
+        "displayLanguageSelector": false,
+        "compression": "lzma",
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "nsis/header.bmp",
+        "sidebarImage": "nsis/sidebar.bmp",
+        "installerHooks": "nsis/hooks.nsh"
+      }
+    },
+    "publisher": "CobbleMMO Network",
+    "shortDescription": "Launcher oficial de CobbleMMO Network para Minecraft Fabric 1.21.1"
+  }
+}

@@ -1,0 +1,41 @@
+# Añadir al final del job `build` en DropsIZI/cobblemmo-ruleta/.github/workflows/build.yml
+# (SOLO en push a main).
+#
+# IMPORTANTE: Publica EXCLUSIVAMENTE `ruleta-client/build/libs/cobblemmo-ruleta-client-*.jar`.
+# NUNCA sube el jar del servidor (`cobblemmo-ruleta-server-*.jar`).
+#
+# Requiere el Secret `MODPACK_PUBLISH_TOKEN` en DropsIZI/cobblemmo-ruleta
+# (PAT fine-grained con Contents: Read & Write sobre DropsIZI/cobblemmo-modpack).
+
+      - name: Publish ruleta CLIENT jar to CobbleMMO modpack
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.MODPACK_PUBLISH_TOKEN }}
+          TARGET_REPO: DropsIZI/cobblemmo-modpack
+          RELEASE_TAG: client-latest
+        run: |
+          JAR=$(ls ruleta-client/build/libs/cobblemmo-ruleta-client-*.jar | grep -v -- '-sources\.jar$' | head -n 1)
+          if [ -z "$JAR" ]; then
+            echo "::error::No se encontró cobblemmo-ruleta-client-*.jar"
+            exit 1
+          fi
+          FILENAME=$(basename "$JAR")
+          SHA256=$(sha256sum "$JAR" | awk '{print $1}')
+          SIZE=$(stat -c%s "$JAR")
+          SHORT_SHA="${GITHUB_SHA::7}"
+          UPDATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+
+          gh release view "$RELEASE_TAG" --repo "$TARGET_REPO" >/dev/null 2>&1 || \
+            gh release create "$RELEASE_TAG" --title "Client Mods (Latest)" --notes "Jars cliente auto-actualizados por CI" --repo "$TARGET_REPO"
+
+          gh release upload "$RELEASE_TAG" "$JAR" --clobber --repo "$TARGET_REPO"
+
+          gh api "repos/${TARGET_REPO}/dispatches" \
+            -f event_type="client-mod-updated" \
+            -f "client_payload[id]=cobblemmo-ruleta-client" \
+            -f "client_payload[filename]=${FILENAME}" \
+            -f "client_payload[url]=https://github.com/${TARGET_REPO}/releases/download/${RELEASE_TAG}/${FILENAME}" \
+            -f "client_payload[sha256]=${SHA256}" \
+            -F "client_payload[size]=${SIZE}" \
+            -f "client_payload[version]=${SHORT_SHA}" \
+            -f "client_payload[updated_at]=${UPDATED_AT}"
