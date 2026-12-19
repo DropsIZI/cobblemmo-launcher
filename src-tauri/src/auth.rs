@@ -79,7 +79,7 @@ where
         .local_addr()
         .map_err(|e| e.to_string())?
         .port();
-    let redirect_uri = format!("http://127.0.0.1:{}", port);
+    let redirect_uri = format!("http://localhost:{}", port);
 
     let state = random_urlsafe(24);
     let verifier = random_urlsafe(48);
