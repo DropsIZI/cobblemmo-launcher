@@ -1,8 +1,9 @@
 use crate::auth::{login_microsoft, offline_creds, refresh_microsoft, AuthCreds};
 use crate::config::{
-    available_modes, fallback_news, log_file, logs_dir, mc_dir, mode_dir, ms_client_id,
-    recommended_max_ram_gb, system_ram_gb, LauncherConfig, ModeInfo, APP_VERSION,
-    DEFAULT_FABRIC_LOADER, DEFAULT_MC_VERSION, DISCORD_URL, STORE_URL, WEB_URL,
+    available_modes, effective_ram_gb, fallback_news, log_file, logs_dir, mc_dir, mode_dir,
+    ms_client_id, recommended_max_ram_gb, recommended_ram_gb, system_ram_gb, LauncherConfig,
+    ModeInfo, APP_VERSION, DEFAULT_FABRIC_LOADER, DEFAULT_MC_VERSION, DISCORD_URL, STORE_URL,
+    WEB_URL,
 };
 use crate::downloader::{download_batch, make_http_client, DownloadTask};
 use crate::manifest::{
@@ -51,6 +52,8 @@ pub struct BootstrapData {
     pub modes: Vec<ModeInfo>,
     pub current_mode: String,
     pub ram_gb: u32,
+    pub ram_auto: bool,
+    pub recommended_ram_gb: u32,
     pub max_ram_gb: u32,
     pub system_ram_gb: u32,
     pub java_path: String,
@@ -129,7 +132,9 @@ pub async fn get_bootstrap(state: State<'_, AppState>) -> Result<BootstrapData, 
         app_version: APP_VERSION.to_string(),
         modes,
         current_mode: active_mode.clone(),
-        ram_gb: cfg.ram_gb.clamp(2, recommended_max_ram_gb()),
+        ram_gb: effective_ram_gb(&cfg),
+        ram_auto: cfg.ram_auto,
+        recommended_ram_gb: recommended_ram_gb(),
         max_ram_gb: recommended_max_ram_gb(),
         system_ram_gb: system_ram_gb(),
         java_path: detected_java,
@@ -414,6 +419,7 @@ pub async fn save_settings(
 ) -> Result<(), String> {
     let mut cfg = state.cfg.lock().await;
     cfg.ram_gb = ram_gb.clamp(2, recommended_max_ram_gb());
+    cfg.ram_auto = false;
     cfg.java_path = java_path.trim().to_string();
     cfg.jvm_extra_args = jvm_extra_args.trim().to_string();
     cfg.close_on_launch = close_on_launch;
@@ -849,13 +855,14 @@ pub async fn play(app: AppHandle, state: State<'_, AppState>) -> Result<(), Stri
             } else {
                 cfg.server_port
             };
+            let launch_ram = effective_ram_gb(&cfg);
             let child = build_and_spawn(
                 &mc_root,
                 &game_dir,
                 &mc_ver,
                 &fab_id,
                 &java_path,
-                cfg.ram_gb,
+                launch_ram,
                 &cfg.jvm_extra_args,
                 &creds,
                 server_host,
@@ -867,7 +874,7 @@ pub async fn play(app: AppHandle, state: State<'_, AppState>) -> Result<(), Stri
                 &app,
                 100.0,
                 "Minecraft está ejecutándose…",
-                Some(format!("{} · Fabric {} · {} GB RAM", mc_ver, loader_ver, cfg.ram_gb)),
+                Some(format!("{} · Fabric {} · {} GB RAM", mc_ver, loader_ver, launch_ram)),
                 None,
             );
 

@@ -36,6 +36,8 @@
     modes: [],
     currentMode: "legacy",
     ramGb: 6,
+    ramAuto: true,
+    recommendedRamGb: 6,
     maxRamGb: 16,
     systemRamGb: 16,
     javaPath: "",
@@ -542,7 +544,9 @@
       $("ramSlider").max = String(state.maxRamGb);
       $("ramSlider").value = String(state.ramGb);
       $("ramSetVal").textContent = String(state.ramGb);
-      $("ramSystemHint").textContent = `RAM detectada en este PC: ${state.systemRamGb} GB`;
+      $("ramSystemHint").textContent =
+        `RAM detectada: ${state.systemRamGb} GB · Recomendada: ${state.recommendedRamGb} GB` +
+        (state.ramAuto ? " (auto)" : " (manual)");
       $("javaInput").value = state.javaPath || "";
       $("jvmInput").value = state.jvmExtraArgs || "";
       $("closeOnLaunch").checked = Boolean(state.closeOnLaunch);
@@ -568,6 +572,7 @@
           closeOnLaunch,
         });
         state.ramGb = ramGb;
+        state.ramAuto = false;
         state.javaPath = javaPath;
         state.jvmExtraArgs = jvmExtraArgs;
         state.closeOnLaunch = closeOnLaunch;
@@ -678,6 +683,8 @@
         state.modes = data.modes || [];
         state.currentMode = data.current_mode || "legacy";
         state.ramGb = data.ram_gb || 6;
+        state.ramAuto = data.ram_auto !== false;
+        state.recommendedRamGb = data.recommended_ram_gb || state.ramGb;
         state.maxRamGb = data.max_ram_gb || 16;
         state.systemRamGb = data.system_ram_gb || 16;
         state.javaPath = data.java_path || "";

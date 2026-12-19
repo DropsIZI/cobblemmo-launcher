@@ -78,11 +78,38 @@ pub fn recommended_max_ram_gb() -> u32 {
     total.saturating_sub(2).clamp(4, 32)
 }
 
+pub fn recommended_ram_gb_for(total_gb: u32) -> u32 {
+    if total_gb <= 6 {
+        3
+    } else if total_gb <= 8 {
+        4
+    } else if total_gb <= 16 {
+        6
+    } else {
+        8
+    }
+}
+
+pub fn recommended_ram_gb() -> u32 {
+    recommended_ram_gb_for(system_ram_gb())
+}
+
+pub fn effective_ram_gb(cfg: &LauncherConfig) -> u32 {
+    let max_ram = recommended_max_ram_gb();
+    let chosen = if cfg.ram_auto {
+        recommended_ram_gb()
+    } else {
+        cfg.ram_gb
+    };
+    chosen.clamp(2, max_ram)
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
 pub struct LauncherConfig {
     pub mode: String,
     pub ram_gb: u32,
+    pub ram_auto: bool,
     pub java_path: String,
     pub auth_mode: String, // "none" | "offline" | "premium"
     pub username: String,
@@ -97,7 +124,8 @@ impl Default for LauncherConfig {
     fn default() -> Self {
         Self {
             mode: "legacy".to_string(),
-            ram_gb: 6,
+            ram_gb: recommended_ram_gb(),
+            ram_auto: true,
             java_path: String::new(),
             auth_mode: "none".to_string(),
             username: String::new(),
@@ -205,5 +233,12 @@ mod tests {
         let max_ram = recommended_max_ram_gb();
         assert!(sys_ram >= 4);
         assert!((4..=32).contains(&max_ram));
+        assert_eq!(recommended_ram_gb_for(4), 3);
+        assert_eq!(recommended_ram_gb_for(6), 3);
+        assert_eq!(recommended_ram_gb_for(8), 4);
+        assert_eq!(recommended_ram_gb_for(12), 6);
+        assert_eq!(recommended_ram_gb_for(16), 6);
+        assert_eq!(recommended_ram_gb_for(24), 8);
+        assert_eq!(recommended_ram_gb_for(32), 8);
     }
 }
