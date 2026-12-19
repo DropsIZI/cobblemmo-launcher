@@ -108,7 +108,7 @@ def main():
     parser.add_argument("--profile", type=Path, default=DEFAULT_PROFILE)
     parser.add_argument("--version", default="1.1.1")
     parser.add_argument("--mc-version", default="1.21.1")
-    parser.add_argument("--fabric-loader", default="0.19.3")
+    parser.add_argument("--fabric-loader", default="0.20.1")
     parser.add_argument("--server-host", default="")
     parser.add_argument("--server-port", type=int, default=25565)
     parser.add_argument(

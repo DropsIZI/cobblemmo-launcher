@@ -5,7 +5,7 @@ use sysinfo::System;
 
 pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const DEFAULT_MC_VERSION: &str = "1.21.1";
-pub const DEFAULT_FABRIC_LOADER: &str = "0.19.3";
+pub const DEFAULT_FABRIC_LOADER: &str = "0.20.1";
 
 pub const GITHUB_OWNER: &str = "DropsIZI";
 pub const MODPACK_REPO: &str = "cobblemmo-modpack";

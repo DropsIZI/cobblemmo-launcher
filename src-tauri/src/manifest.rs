@@ -524,7 +524,7 @@ mod tests {
         let clients: ClientModsManifest = serde_json::from_str(clients_raw).unwrap();
 
         assert_eq!(base.minecraft_version, "1.21.1");
-        assert_eq!(base.fabric_loader, "0.19.3");
+        assert_eq!(base.fabric_loader, "0.20.1");
         assert!(base.files.len() >= 90);
         assert_eq!(clients.mods.len(), 2);
 
