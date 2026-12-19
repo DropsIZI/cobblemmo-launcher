@@ -51,6 +51,9 @@
       }
     },
     "publisher": "CobbleMMO Network",
-    "shortDescription": "Launcher oficial de CobbleMMO Network para Minecraft Fabric 1.21.1"
+    "copyright": "© 2026 CobbleMMO Network. Todos los derechos reservados.",
+    "category": "Game",
+    "shortDescription": "Launcher oficial de CobbleMMO Network para Minecraft Fabric 1.21.1",
+    "longDescription": "Launcher oficial de CobbleMMO Network para Minecraft Java 1.21.1 (Fabric). Actualiza automaticamente los mods del servidor y ajusta la memoria RAM segun tu equipo."
   }
 }
