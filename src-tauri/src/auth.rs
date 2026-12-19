@@ -341,3 +341,18 @@ where
         user_type: "msa".to_string(),
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn offline_creds_deterministic_and_bounded() {
+        let a = offline_creds("Entrenador");
+        let b = offline_creds("Entrenador");
+        assert_eq!(a.uuid, b.uuid);
+        assert_eq!(a.user_type, "legacy");
+        assert_eq!(offline_creds("   ").username, "Jugador");
+        assert_eq!(offline_creds("NombreDemasiadoLargo123").username.chars().count(), 16);
+    }
+}

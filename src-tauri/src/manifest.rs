@@ -415,3 +415,125 @@ pub fn apply_removals(manifest: &ModpackManifest, game_dir: &Path) -> Vec<String
     }
     removed
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn sample_file(path: &str, sha256: &str, size: u64) -> ManifestFile {
+        ManifestFile {
+            id: None,
+            path: path.to_string(),
+            url: "https://example.com/file".to_string(),
+            sha256: sha256.to_string(),
+            size,
+            source: None,
+            version: None,
+            updated_at: None,
+        }
+    }
+
+    #[test]
+    fn safe_rel_path_blocks_traversal() {
+        assert!(safe_rel_path("../evil.jar").is_none());
+        assert!(safe_rel_path("mods/../../evil.jar").is_none());
+        assert!(safe_rel_path("/etc/passwd").is_none());
+        assert!(safe_rel_path("").is_none());
+        assert_eq!(
+            safe_rel_path("mods/cobblemmo-client-1.0.0.jar"),
+            Some(PathBuf::from("mods").join("cobblemmo-client-1.0.0.jar"))
+        );
+        assert_eq!(
+            safe_rel_path("config\\sodium.json"),
+            Some(PathBuf::from("config").join("sodium.json"))
+        );
+    }
+
+    #[test]
+    fn inferred_slot_detects_auto_updated_clients() {
+        assert_eq!(
+            inferred_slot_id(&sample_file("mods/cobblemmo-client-1.0.2.jar", "", 0)),
+            Some("cobblemmo-client".to_string())
+        );
+        assert_eq!(
+            inferred_slot_id(&sample_file("mods/cobblemmo-ruleta-client-1.0.5.jar", "", 0)),
+            Some("cobblemmo-ruleta-client".to_string())
+        );
+        assert_eq!(
+            inferred_slot_id(&sample_file("mods/sodium-fabric-0.8.15.jar", "", 0)),
+            None
+        );
+    }
+
+    #[test]
+    fn pending_and_removals_preserve_user_mods_and_configs() {
+        let dir = std::env::temp_dir().join(format!("cobblemmo_test_{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(dir.join("mods")).unwrap();
+        std::fs::create_dir_all(dir.join("config")).unwrap();
+
+        // User-added mod and custom config
+        std::fs::write(dir.join("mods/my-custom-mod.jar"), b"user").unwrap();
+        std::fs::write(dir.join("config/settings.json"), b"user-cfg").unwrap();
+        // Old auto-updated client version
+        std::fs::write(dir.join("mods/cobblemmo-client-0.9.0.jar"), b"old").unwrap();
+        // Matching mod
+        std::fs::write(dir.join("mods/ok.jar"), b"hello").unwrap();
+        let ok_sha = sha256_file(&dir.join("mods/ok.jar")).unwrap();
+
+        let manifest = ModpackManifest {
+            version: "1.1.1".to_string(),
+            name: "Test".to_string(),
+            minecraft_version: "1.21.1".to_string(),
+            fabric_loader: "0.19.3".to_string(),
+            server_host: String::new(),
+            server_port: 25565,
+            updated_at: String::new(),
+            files: vec![
+                sample_file("mods/ok.jar", &ok_sha, 5),
+                sample_file("mods/missing.jar", "abc", 10),
+                sample_file("config/settings.json", "different-sha", 99),
+                sample_file("mods/cobblemmo-client-1.0.0.jar", "newsha", 12),
+            ],
+        };
+
+        let pending = compute_pending_files(&manifest, &dir, false, false);
+        let pending_paths: HashSet<_> = pending.iter().map(|f| f.path.as_str()).collect();
+        assert!(pending_paths.contains("mods/missing.jar"));
+        assert!(pending_paths.contains("mods/cobblemmo-client-1.0.0.jar"));
+        assert!(!pending_paths.contains("mods/ok.jar"));
+        assert!(!pending_paths.contains("config/settings.json"));
+
+        let pending_force = compute_pending_files(&manifest, &dir, true, false);
+        assert!(pending_force.iter().any(|f| f.path == "config/settings.json"));
+
+        let removed = apply_removals(&manifest, &dir);
+        assert!(removed.iter().any(|p| p == "mods/cobblemmo-client-0.9.0.jar"));
+        assert!(dir.join("mods/my-custom-mod.jar").exists());
+        assert!(!dir.join("mods/cobblemmo-client-0.9.0.jar").exists());
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn real_generated_manifests_parse_cleanly_and_exclude_server_jars() {
+        let base_raw = include_str!("../../distribution-templates/modpack-manifests/legacy.json");
+        let clients_raw =
+            include_str!("../../distribution-templates/modpack-manifests/client_mods.json");
+
+        let base: ModpackManifest = serde_json::from_str(base_raw).unwrap();
+        let clients: ClientModsManifest = serde_json::from_str(clients_raw).unwrap();
+
+        assert_eq!(base.minecraft_version, "1.21.1");
+        assert_eq!(base.fabric_loader, "0.19.3");
+        assert!(base.files.len() >= 90);
+        assert_eq!(clients.mods.len(), 2);
+
+        for f in base.files.iter().chain(clients.mods.iter()) {
+            let lower = f.path.to_lowercase();
+            assert!(!lower.contains("ruleta-server"), "Server jar leaked: {}", f.path);
+            assert!(safe_rel_path(&f.path).is_some(), "Unsafe path: {}", f.path);
+            assert_eq!(f.sha256.len(), 64, "Invalid SHA-256 length for {}", f.path);
+            assert!(f.url.starts_with("https://"), "Non-HTTPS url: {}", f.url);
+        }
+    }
+}

@@ -785,3 +785,34 @@ pub fn build_and_spawn(
     cmd.spawn()
         .map_err(|e| format!("No se pudo iniciar Minecraft (Java): {}", e))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn maven_coordinates_convert_correctly() {
+        assert_eq!(
+            maven_to_path("net.fabricmc:fabric-loader:0.19.3"),
+            Some("net/fabricmc/fabric-loader/0.19.3/fabric-loader-0.19.3.jar".to_string())
+        );
+        assert_eq!(
+            maven_to_path("org.lwjgl:lwjgl:3.3.3:natives-windows"),
+            Some("org/lwjgl/lwjgl/3.3.3/lwjgl-3.3.3-natives-windows.jar".to_string())
+        );
+        assert!(maven_to_path("invalid").is_none());
+    }
+
+    #[test]
+    fn rules_evaluation_works_on_host_os() {
+        assert!(rules_allow(None));
+        let deny_other = serde_json::json!([
+            { "action": "allow", "os": { "name": "nonexistent_os" } }
+        ]);
+        assert!(!rules_allow(Some(&deny_other)));
+        let allow_host = serde_json::json!([
+            { "action": "allow", "os": { "name": current_os_name() } }
+        ]);
+        assert!(rules_allow(Some(&allow_host)));
+    }
+}

@@ -201,3 +201,19 @@ pub fn fallback_news() -> Vec<serde_json::Value> {
         }),
     ]
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn modes_and_ram_bounds_are_valid() {
+        let modes = available_modes();
+        assert!(modes.iter().any(|m| m.key == "legacy" && m.enabled));
+        assert!(modes.iter().any(|m| m.key == "glitch" && !m.enabled));
+        let sys_ram = system_ram_gb();
+        let max_ram = recommended_max_ram_gb();
+        assert!(sys_ram >= 4);
+        assert!((4..=32).contains(&max_ram));
+    }
+}
