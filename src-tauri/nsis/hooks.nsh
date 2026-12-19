@@ -18,7 +18,7 @@
   ${If} $0 != 1
     DetailPrint "Instalando Microsoft Visual C++ Redistributable (x64)..."
     InitPluginsDir
-    File "/oname=$PLUGINSDIR\cobblemmo-prereqs.ps1" "${__FILEDIR__}\install-prereqs.ps1"
+    File "/oname=$PLUGINSDIR\cobblemmo-prereqs.ps1" "${__FILEDIR__}\..\..\..\..\nsis\install-prereqs.ps1"
     ExecWait 'powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "$PLUGINSDIR\cobblemmo-prereqs.ps1"' $1
     ${If} $1 != 0
       MessageBox MB_ICONEXCLAMATION|MB_OK "No se pudo instalar automáticamente Visual C++ Redistributable (x64).$\r$\n$\r$\nSi el launcher no abre, descárgalo desde:$\r$\nhttps://aka.ms/vs/17/release/vc_redist.x64.exe"
