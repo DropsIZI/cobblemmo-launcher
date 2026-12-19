@@ -27,6 +27,8 @@
   const appWindow = isTauri && window.__TAURI__.window ? window.__TAURI__.window.getCurrentWindow() : null;
 
   const BACKGROUNDS = [
+    "assets/bg/bg-gyarados.webp",
+    "assets/bg/bg-bosque.webp",
     "assets/bg/bg2.webp",
     "assets/bg/bg1.webp",
     "assets/bg/bg3.webp",
@@ -70,8 +72,7 @@
       return {
         app_version: "2.0.0",
         modes: [
-          { key: "legacy", label: "CobbleMMO Legacy", subtitle: "Regiones, PokePad, Ruleta y clasificatorias · 6 GB", recommended_ram_gb: 6, manifest_path: "manifests/legacy.json", enabled: true },
-          { key: "glitch", label: "CobbleMMO Glitch", subtitle: "Modo hardcore · Próximamente", recommended_ram_gb: 6, manifest_path: "manifests/glitch.json", enabled: false },
+          { key: "legacy", label: "CobbleMMO Network", subtitle: "Fabric 1.21.1 · Cliente oficial", recommended_ram_gb: 6, manifest_path: "manifests/legacy.json", enabled: true },
         ],
         current_mode: "legacy",
         ram_gb: 6,
@@ -262,40 +263,10 @@
   }
 
   function renderModes() {
-    const active =
-      state.modes.find((m) => m.key === state.currentMode) || state.modes[0];
-    if (active) {
-      $("modeLabel").textContent = active.label;
-      $("modeSub").textContent = `Fabric 1.21.1 · ${state.totalFiles} archivos`;
-    }
-    const menu = $("modeMenu");
-    menu.innerHTML = state.modes
-      .map(
-        (m) => `
-      <button class="mode-option ${m.key === state.currentMode ? "selected" : ""}"
-              type="button"
-              data-mode="${esc(m.key)}"
-              ${m.enabled ? "" : "disabled"}>
-        <strong>${esc(m.label)} ${m.enabled ? "" : '<span class="auth-badge">PRONTO</span>'}</strong>
-        <span>${esc(m.subtitle)}</span>
-      </button>`
-      )
-      .join("");
-    menu.querySelectorAll("[data-mode]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const key = btn.getAttribute("data-mode");
-        menu.classList.add("hidden");
-        $("modeTrigger").setAttribute("aria-expanded", "false");
-        try {
-          const res = await invoke("select_mode", { modeKey: key });
-          state.currentMode = res && res.mode ? res.mode : key;
-          renderModes();
-          refreshUpdates(false);
-        } catch (e) {
-          showToast(String(e));
-        }
-      });
-    });
+    const label = $("modeLabel");
+    const sub = $("modeSub");
+    if (label) label.textContent = "CobbleMMO Network";
+    if (sub) sub.textContent = `Fabric 1.21.1 · Cliente oficial`;
   }
 
   function renderNews() {
@@ -464,12 +435,6 @@
     $("lbNext").addEventListener("click", () => $("newsNext").click());
 
     $("checkUpdatesBtn").addEventListener("click", () => refreshUpdates(false));
-
-    $("modeTrigger").addEventListener("click", () => {
-      const menu = $("modeMenu");
-      const open = menu.classList.toggle("hidden");
-      $("modeTrigger").setAttribute("aria-expanded", String(!open));
-    });
 
     // Close modals & dropdown cleanly
     document.querySelectorAll("[data-close]").forEach((btn) => {
@@ -640,7 +605,6 @@
         $("settingsModal").classList.add("hidden");
         $("newsModal").classList.add("hidden");
         $("skinModal").classList.add("hidden");
-        $("modeMenu").classList.add("hidden");
       }
     });
   }

@@ -868,9 +868,12 @@ input:focus-visible {
   border: 1px solid var(--border-strong);
   transition: border-color 0.16s, background 0.16s;
 }
-.mode-trigger:hover {
-  border-color: var(--border-gold);
-  background: var(--surface-raised);
+.mode-trigger.mode-static {
+  cursor: default;
+}
+.mode-trigger.mode-static:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
 }
 .mode-trigger-icon {
   color: var(--gold);

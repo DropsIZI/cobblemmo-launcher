@@ -7,7 +7,7 @@
   - `Legacy` (principal): regiones, PokePad, Ruleta, clasificatorias
   - `Glitch` (próximamente): modo hardcore conectado a Legacy
 - **Enlaces oficiales:**
-  - Discord: `https://discord.gg/5XY9MJxad`
+  - Discord: `https://discord.gg/PDzhV7CnhG`
   - Tienda / Web: `https://tienda-cobblemmo.pages.dev`
   - IP: pendiente (se configura en `manifests/legacy.json` sin recompilar)
 - **Sistema visual:**

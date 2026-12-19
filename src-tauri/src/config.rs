@@ -10,7 +10,7 @@ pub const DEFAULT_FABRIC_LOADER: &str = "0.19.3";
 pub const GITHUB_OWNER: &str = "DropsIZI";
 pub const MODPACK_REPO: &str = "cobblemmo-modpack";
 
-pub const DISCORD_URL: &str = "https://discord.gg/5XY9MJxad";
+pub const DISCORD_URL: &str = "https://discord.gg/PDzhV7CnhG";
 pub const STORE_URL: &str = "https://tienda-cobblemmo.pages.dev";
 pub const WEB_URL: &str = "https://tienda-cobblemmo.pages.dev";
 
@@ -27,24 +27,14 @@ pub struct ModeInfo {
 }
 
 pub fn available_modes() -> Vec<ModeInfo> {
-    vec![
-        ModeInfo {
-            key: "legacy".to_string(),
-            label: "CobbleMMO Legacy".to_string(),
-            subtitle: "Regiones, PokePad, Ruleta y clasificatorias · 6 GB".to_string(),
-            recommended_ram_gb: 6,
-            manifest_path: "manifests/legacy.json".to_string(),
-            enabled: true,
-        },
-        ModeInfo {
-            key: "glitch".to_string(),
-            label: "CobbleMMO Glitch".to_string(),
-            subtitle: "Modo hardcore · Próximamente".to_string(),
-            recommended_ram_gb: 6,
-            manifest_path: "manifests/glitch.json".to_string(),
-            enabled: false,
-        },
-    ]
+    vec![ModeInfo {
+        key: "legacy".to_string(),
+        label: "CobbleMMO Network".to_string(),
+        subtitle: "Fabric 1.21.1 · Cliente oficial".to_string(),
+        recommended_ram_gb: 6,
+        manifest_path: "manifests/legacy.json".to_string(),
+        enabled: true,
+    }]
 }
 
 pub fn base_dir() -> PathBuf {
@@ -209,8 +199,8 @@ mod tests {
     #[test]
     fn modes_and_ram_bounds_are_valid() {
         let modes = available_modes();
-        assert!(modes.iter().any(|m| m.key == "legacy" && m.enabled));
-        assert!(modes.iter().any(|m| m.key == "glitch" && !m.enabled));
+        assert_eq!(modes.len(), 1);
+        assert!(modes[0].key == "legacy" && modes[0].enabled);
         let sys_ram = system_ram_gb();
         let max_ram = recommended_max_ram_gb();
         assert!(sys_ram >= 4);
