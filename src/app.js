@@ -29,10 +29,6 @@
   const BACKGROUNDS = [
     "assets/bg/bg-gyarados.webp",
     "assets/bg/bg-bosque.webp",
-    "assets/bg/bg2.webp",
-    "assets/bg/bg1.webp",
-    "assets/bg/bg3.webp",
-    "assets/bg/bg4.webp",
   ];
 
   const state = {
@@ -279,11 +275,15 @@
     }
     track.innerHTML = state.news
       .map((item, idx) => {
-        const fallbackImg = BACKGROUNDS[idx % BACKGROUNDS.length];
-        const imgUrl = item.image || fallbackImg;
+        const hasImg = Boolean(item.image);
+        const thumbAttr = hasImg
+          ? `style="background-image:url('${esc(item.image)}')"`
+          : "";
         return `
         <article class="news-card" data-news="${idx}">
-          <div class="news-thumb" style="background-image:url('${esc(imgUrl)}')"></div>
+          <div class="news-thumb ${hasImg ? "" : "news-thumb-empty"}" ${thumbAttr}>
+            ${hasImg ? "" : `<span class="news-thumb-mark">${esc(item.tag || "COBBLEMMO")}</span>`}
+          </div>
           <div class="news-copy">
             <div class="news-meta">
               <span class="tag">${esc(item.tag || "NOTICIA")}</span>
@@ -327,11 +327,16 @@
   function refreshLightbox() {
     if ($("newsModal").classList.contains("hidden")) return;
     const item = state.news[state.newsIndex] || {};
-    const heroUrl = item.image || BACKGROUNDS[state.newsIndex % BACKGROUNDS.length];
     $("lbTag").textContent = item.tag || "NOTICIA";
     $("lbDate").textContent = item.date || "";
     $("lbTitle").textContent = item.title || "";
-    $("lbHero").style.backgroundImage = `url('${heroUrl}')`;
+    if (item.image) {
+      $("lbHero").style.backgroundImage = `url('${item.image}')`;
+      $("lbHero").classList.remove("lb-hero-compact");
+    } else {
+      $("lbHero").style.backgroundImage = "";
+      $("lbHero").classList.add("lb-hero-compact");
+    }
     const paragraphs =
       Array.isArray(item.body) && item.body.length
         ? item.body

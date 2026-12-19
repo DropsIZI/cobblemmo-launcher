@@ -494,10 +494,25 @@ input:focus-visible {
   align-items: center;
   justify-content: center;
 }
-.news-thumb-fallback {
-  width: 58%;
-  height: auto;
-  opacity: 0.85;
+.news-thumb-empty {
+  background:
+    radial-gradient(circle at 28% 22%, rgba(248, 192, 0, 0.28), transparent 58%),
+    linear-gradient(135deg, #171c2b 0%, #0f131f 100%);
+  border-color: rgba(248, 192, 0, 0.24);
+}
+.news-thumb-mark {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.92;
+  padding: 0 8px;
+  text-align: center;
+}
+.lb-hero.lb-hero-compact {
+  height: 76px;
 }
 .news-copy {
   flex: 1;
