@@ -408,6 +408,7 @@ input:focus-visible {
   min-height: 0;
   padding: 16px;
   gap: 12px;
+  background: rgba(12, 15, 22, 0.94);
 }
 .skin-stage-top {
   display: flex;
@@ -551,6 +552,7 @@ input:focus-visible {
   padding: 16px;
   min-height: 0;
   overflow-y: auto;
+  background: rgba(12, 15, 22, 0.96);
 }
 .skin-profile-row {
   display: flex;

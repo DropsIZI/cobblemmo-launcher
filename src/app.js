@@ -387,8 +387,8 @@
       viewer.controls.enablePan = false;
       viewer.controls.minDistance = 18;
       viewer.controls.maxDistance = 80;
-      viewer.cameraLight.intensity = 0.75;
-      viewer.globalLight.intensity = 0.75;
+      viewer.cameraLight.intensity = 1.5;
+      viewer.globalLight.intensity = 2.6;
       state.viewer3d.instance = viewer;
       applyViewerAnimation();
 
@@ -410,14 +410,16 @@
     if (!v) return;
     const raw = state.skin.raw_skin || "assets/brand/steve.png";
     const model = state.skin.model === "slim" ? "slim" : "default";
-    v.loadSkin(raw, { model }).catch(() => {});
+    Promise.resolve(v.loadSkin(raw, { model })).catch(() => {});
 
     if (state.skin.cape && state.viewer3d.showCape) {
-      v.loadCape(state.skin.cape, {
-        backEquipment: state.viewer3d.backEquipment === "elytra" ? "elytra" : "cape",
-      }).catch(() => {});
+      Promise.resolve(
+        v.loadCape(state.skin.cape, {
+          backEquipment: state.viewer3d.backEquipment === "elytra" ? "elytra" : "cape",
+        })
+      ).catch(() => {});
     } else {
-      v.loadCape(null).catch(() => {});
+      Promise.resolve(v.loadCape(null)).catch(() => {});
     }
     v.autoRotate = state.viewer3d.autoRotate;
   }
