@@ -20,11 +20,6 @@
         <span class="brand-wordmark" data-tauri-drag-region>CobbleMMO <em>Network</em></span>
       </div>
 
-      <button id="ipPill" class="ip-pill" type="button" disabled title="Copiar IP del servidor">
-        <span id="ipDot" class="ip-dot"></span>
-        <span id="ipText" class="mono">IP próximamente</span>
-      </button>
-
       <div class="topbar-right">
         <div id="userChip" class="user-chip hidden">
           <div class="user-meta">
@@ -81,42 +76,6 @@
               </div>
             </div>
           </section>
-
-          <!-- AUTO-UPDATE CLIENTS PANEL -->
-          <section class="panel" aria-label="Actualización automática de clientes">
-            <div class="panel-head">
-              <span class="panel-title">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-                Clientes y modpack
-              </span>
-              <button id="checkUpdatesBtn" class="refresh-btn" type="button" title="Comprobar nuevas compilaciones">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-                Comprobar
-              </button>
-            </div>
-            <div id="clientsList" class="clients-list">
-              <div class="client-row">
-                <div class="client-info">
-                  <span class="status-dot pending"></span>
-                  <div>
-                    <div class="client-name mono">cobblemmo-client</div>
-                    <div class="client-sub">Comprobando última compilación…</div>
-                  </div>
-                </div>
-                <span class="client-badge mono">Fabric 1.21.1</span>
-              </div>
-              <div class="client-row">
-                <div class="client-info">
-                  <span class="status-dot pending"></span>
-                  <div>
-                    <div class="client-name mono">cobblemmo-ruleta-client</div>
-                    <div class="client-sub">Comprobando última compilación…</div>
-                  </div>
-                </div>
-                <span class="client-badge mono">Solo cliente</span>
-              </div>
-            </div>
-          </section>
         </div>
 
         <!-- SKIN PANEL -->
@@ -170,7 +129,12 @@
 
           <div class="dock-info">
             <span class="dock-info-ram"><span id="ramVal">6</span> GB RAM</span>
-            <span id="syncTag" class="dock-info-status muted">Verificando archivos…</span>
+            <div class="dock-status-row">
+              <span id="syncTag" class="dock-info-status muted">Verificando…</span>
+              <button id="checkUpdatesBtn" class="sync-icon-btn" type="button" title="Buscar actualizaciones" aria-label="Buscar actualizaciones">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              </button>
+            </div>
           </div>
         </div>
 

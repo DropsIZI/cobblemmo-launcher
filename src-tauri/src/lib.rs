@@ -46,6 +46,7 @@ pub fn run() {
             commands::open_folder,
             commands::open_external_url,
             commands::repair_configs,
+            commands::update_modpack,
             commands::play,
             commands::cancel_play,
         ])

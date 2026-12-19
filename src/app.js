@@ -50,10 +50,12 @@
     premium: false,
     username: "",
     playing: false,
+    updating: false,
+    needsUpdate: false,
+    pendingCount: 0,
     news: [],
     newsIndex: 0,
     newsOpen: true,
-    clientMods: [],
     totalFiles: 98,
     skin: {
       head: "assets/brand/steve-head.png",
@@ -192,22 +194,24 @@
   }
 
   // ===== UI RENDERERS =====
-  function renderServerIp() {
-    const pill = $("ipPill");
-    const dot = $("ipDot");
-    const txt = $("ipText");
-    if (state.serverHost) {
-      const addr =
-        state.serverPort && state.serverPort !== 25565
-          ? `${state.serverHost}:${state.serverPort}`
-          : state.serverHost;
-      txt.textContent = addr;
-      dot.classList.add("online");
-      pill.disabled = false;
+  function renderPrimaryCta() {
+    const btn = $("playBtn");
+    const label = $("playLabel");
+    const icon = $("playIcon");
+    if (!btn || !label || !icon) return;
+
+    btn.classList.remove("cancel", "update");
+    if (state.playing || state.updating) {
+      btn.classList.add("cancel");
+      label.textContent = "CANCELAR";
+      icon.outerHTML = `<span id="playIcon" class="play-spinner"></span>`;
+    } else if (state.needsUpdate) {
+      btn.classList.add("update");
+      label.textContent = "ACTUALIZAR";
+      icon.outerHTML = `<svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
     } else {
-      txt.textContent = "IP próximamente";
-      dot.classList.remove("online");
-      pill.disabled = true;
+      label.textContent = "JUGAR";
+      icon.outerHTML = `<svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
     }
   }
 
@@ -366,61 +370,6 @@
       .join("");
   }
 
-  function renderClientMods(mods) {
-    state.clientMods = mods || [];
-    const list = $("clientsList");
-    if (!state.clientMods.length) {
-      list.innerHTML = `
-        <div class="client-row">
-          <div class="client-info">
-            <span class="status-dot"></span>
-            <div>
-              <div class="client-name mono">cobblemmo-client</div>
-              <div class="client-sub">Se sincroniza al pulsar JUGAR</div>
-            </div>
-          </div>
-          <span class="client-badge mono">auto</span>
-        </div>
-        <div class="client-row">
-          <div class="client-info">
-            <span class="status-dot"></span>
-            <div>
-              <div class="client-name mono">cobblemmo-ruleta-client</div>
-              <div class="client-sub">Solo jar cliente (nunca servidor)</div>
-            </div>
-          </div>
-          <span class="client-badge mono">auto</span>
-        </div>`;
-      return;
-    }
-
-    list.innerHTML = state.clientMods
-      .map((m) => {
-        const dotClass = m.up_to_date ? "ok" : m.installed ? "update" : "pending";
-        const badgeClass = m.up_to_date ? "ok" : "update";
-        const badgeText = m.up_to_date
-          ? "Al día"
-          : m.installed
-          ? "Actualización"
-          : "Descargar";
-        const metaParts = [m.version ? `v/${m.version}` : ""];
-        if (m.updated_at) metaParts.push(m.updated_at.slice(0, 10));
-        if (m.size) metaParts.push(fmtBytes(m.size));
-        return `
-        <div class="client-row">
-          <div class="client-info">
-            <span class="status-dot ${dotClass}"></span>
-            <div style="min-width:0">
-              <div class="client-name mono">${esc(m.id)}</div>
-              <div class="client-sub mono">${esc(metaParts.filter(Boolean).join(" · "))}</div>
-            </div>
-          </div>
-          <span class="client-badge ${badgeClass}">${badgeText}</span>
-        </div>`;
-      })
-      .join("");
-  }
-
   function setProgress(pct, label, detail = "", speedBps = 0) {
     const clamped = Math.max(0, Math.min(100, pct || 0));
     $("progressBar").style.width = `${clamped}%`;
@@ -433,15 +382,7 @@
 
   function setPlaying(playing) {
     state.playing = playing;
-    const btn = $("playBtn");
-    btn.classList.toggle("cancel", playing);
-    if (playing) {
-      $("playLabel").textContent = "CANCELAR";
-      $("playIcon").outerHTML = `<span id="playIcon" class="play-spinner"></span>`;
-    } else {
-      $("playLabel").textContent = "JUGAR";
-      $("playIcon").outerHTML = `<svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
-    }
+    renderPrimaryCta();
   }
 
   async function refreshSkin() {
@@ -457,42 +398,43 @@
   async function refreshUpdates(forceVerify = false) {
     const btn = $("checkUpdatesBtn");
     const tag = $("syncTag");
-    btn.classList.add("spinning");
-    tag.textContent = "Comprobando…";
+    if (btn) btn.classList.add("spinning");
+    tag.textContent = "Buscando actualizaciones…";
     tag.className = "dock-info-status muted";
     try {
       const res = await invoke("check_updates", { forceVerify });
       if (!res) return;
-      if (res.server_host) {
-        state.serverHost = res.server_host;
-        state.serverPort = res.server_port || 25565;
-        renderServerIp();
-      }
       if (res.total_files) {
         state.totalFiles = res.total_files;
         renderModes();
       }
-      if (res.client_mods) {
-        renderClientMods(res.client_mods);
-      }
       if (!res.ok) {
-        tag.textContent = "Sin conexión al repo";
+        state.needsUpdate = false;
+        state.pendingCount = 0;
+        tag.textContent = "Sin conexión";
         tag.className = "dock-info-status muted";
-        setProgress(0, res.message);
+        setProgress(0, res.message || "No se pudo comprobar actualizaciones");
       } else if (res.pending_count === 0) {
-        tag.textContent = `Al día · ${res.total_files} archivos`;
+        state.needsUpdate = false;
+        state.pendingCount = 0;
+        tag.textContent = "Al día";
         tag.className = "dock-info-status";
-        setProgress(100, res.message);
+        setProgress(100, "Todo listo para jugar");
       } else {
-        tag.textContent = `${res.pending_count} pendiente(s) · ${fmtBytes(res.pending_bytes)}`;
+        state.needsUpdate = true;
+        state.pendingCount = res.pending_count;
+        tag.textContent = `Actualización · ${fmtBytes(res.pending_bytes)}`;
         tag.className = "dock-info-status warn";
-        setProgress(0, res.message);
+        setProgress(0, `Actualización disponible (${res.pending_count} archivo(s))`);
       }
+      renderPrimaryCta();
     } catch (e) {
-      tag.textContent = "Error verificando";
+      state.needsUpdate = false;
+      tag.textContent = "Sin conexión";
       tag.className = "dock-info-status muted";
+      renderPrimaryCta();
     } finally {
-      btn.classList.remove("spinning");
+      if (btn) btn.classList.remove("spinning");
     }
   }
 
@@ -500,18 +442,6 @@
   function bindEvents() {
     $("minBtn").addEventListener("click", () => appWindow && appWindow.minimize());
     $("closeBtn").addEventListener("click", () => appWindow && appWindow.close());
-
-    $("ipPill").addEventListener("click", async () => {
-      if (!state.serverHost) return;
-      const addr =
-        state.serverPort && state.serverPort !== 25565
-          ? `${state.serverHost}:${state.serverPort}`
-          : state.serverHost;
-      try {
-        await navigator.clipboard.writeText(addr);
-        showToast(`IP copiada: ${addr}`);
-      } catch (_) {}
-    });
 
     $("newsToggleBtn").addEventListener("click", () => {
       state.newsOpen = !state.newsOpen;
@@ -596,14 +526,22 @@
       renderAuth();
     });
 
-    // Play / Cancel
+    // Primary CTA: Cancel / Update / Play
     $("playBtn").addEventListener("click", async () => {
-      if (state.playing) {
+      if (state.playing || state.updating) {
         await invoke("cancel_play");
         return;
       }
       if (!state.loggedIn) {
         $("loginOverlay").classList.remove("hidden");
+        return;
+      }
+      if (state.needsUpdate) {
+        try {
+          await invoke("update_modpack");
+        } catch (e) {
+          showToast(String(e));
+        }
         return;
       }
       try {
@@ -715,6 +653,23 @@
     await listen("launcher://playing", (isPlaying) => {
       setPlaying(Boolean(isPlaying));
     });
+    await listen("launcher://updating", (isUpdating) => {
+      state.updating = Boolean(isUpdating);
+      renderPrimaryCta();
+    });
+    await listen("launcher://update-complete", (res) => {
+      state.updating = false;
+      if (res && res.ok) {
+        state.needsUpdate = false;
+        state.pendingCount = 0;
+        if (res.totalFiles) state.totalFiles = res.totalFiles;
+        $("syncTag").textContent = "Al día";
+        $("syncTag").className = "dock-info-status";
+        renderModes();
+        showToast("Actualización completada");
+      }
+      renderPrimaryCta();
+    });
     await listen("launcher://login", (data) => {
       state.loggedIn = Boolean(data.loggedIn);
       state.premium = Boolean(data.premium);
@@ -735,9 +690,6 @@
         state.newsIndex = 0;
         renderNews();
       }
-    });
-    await listen("launcher://clients-updated", (mods) => {
-      renderClientMods(mods);
     });
     await listen("launcher://require-login", () => {
       $("loginOverlay").classList.remove("hidden");
@@ -776,7 +728,7 @@
 
     $("footVersion").textContent = `v${state.appVersion} · Rust`;
     $("ramVal").textContent = String(state.ramGb);
-    renderServerIp();
+    renderPrimaryCta();
     renderModes();
     renderNews();
     renderAuth();

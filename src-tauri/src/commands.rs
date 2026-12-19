@@ -272,20 +272,23 @@ pub async fn check_updates(state: State<'_, AppState>, force_verify: Option<bool
                 client_mods,
             })
         }
-        Err(err) => Ok(UpdateCheckResult {
-            ok: false,
-            offline_fallback: true,
-            message: format!("Sin conexión al repositorio de mods ({})", err),
-            modpack_version: "—".to_string(),
-            minecraft_version: DEFAULT_MC_VERSION.to_string(),
-            fabric_loader: DEFAULT_FABRIC_LOADER.to_string(),
-            server_host: cfg.server_host,
-            server_port: cfg.server_port,
-            total_files: 0,
-            pending_count: 0,
-            pending_bytes: 0,
-            client_mods: Vec::new(),
-        }),
+        Err(err) => {
+            tracing::warn!("No se pudo comprobar actualizaciones: {}", err);
+            Ok(UpdateCheckResult {
+                ok: false,
+                offline_fallback: true,
+                message: "No se pudo comprobar actualizaciones".to_string(),
+                modpack_version: "—".to_string(),
+                minecraft_version: DEFAULT_MC_VERSION.to_string(),
+                fabric_loader: DEFAULT_FABRIC_LOADER.to_string(),
+                server_host: cfg.server_host,
+                server_port: cfg.server_port,
+                total_files: 0,
+                pending_count: 0,
+                pending_bytes: 0,
+                client_mods: Vec::new(),
+            })
+        }
     }
 }
 
@@ -528,6 +531,137 @@ pub async fn repair_configs(app: AppHandle, state: State<'_, AppState>) -> Resul
         return Err(format!("No se pudieron restaurar {} archivo(s).", errs.len()));
     }
     emit_progress(&app, 100.0, "Configuración restaurada.", None, None);
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn update_modpack(app: AppHandle, state: State<'_, AppState>) -> Result<(), String> {
+    if state.playing.swap(true, Ordering::SeqCst) {
+        return Ok(());
+    }
+    state.cancel.store(false, Ordering::SeqCst);
+
+    let cfg = state.cfg.lock().await.clone();
+    let http = state.http.clone();
+    let cancel = state.cancel.clone();
+
+    tokio::spawn(async move {
+        use tauri::Manager;
+        let st = app.state::<AppState>();
+        let _ = app.emit("launcher://updating", true);
+
+        let result: Result<usize, String> = async {
+            let modes = available_modes();
+            let mode = modes
+                .iter()
+                .find(|m| m.key == cfg.mode)
+                .unwrap_or(&modes[0]);
+            let game_dir = mode_dir(&mode.key);
+            std::fs::create_dir_all(&game_dir).map_err(|e| e.to_string())?;
+
+            emit_progress(&app, 4.0, "Buscando actualizaciones…", None, None);
+            let (manifest, tracked_clients) =
+                fetch_merged_manifest(&http, &mode.key, &mode.manifest_path).await?;
+            let pending = compute_pending_files(&manifest, &game_dir, false, false);
+            let total_files = manifest.files.len();
+
+            if !pending.is_empty() {
+                let total_bytes: u64 = pending.iter().map(|f| f.size).sum();
+                emit_progress(
+                    &app,
+                    8.0,
+                    format!(
+                        "Actualizando {} archivo(s) ({})",
+                        pending.len(),
+                        fmt_bytes(total_bytes)
+                    ),
+                    None,
+                    None,
+                );
+                let tasks: Vec<DownloadTask> = pending
+                    .iter()
+                    .filter_map(|f| {
+                        safe_rel_path(&f.path).map(|rel| DownloadTask {
+                            label: f.path.clone(),
+                            url: f.url.clone(),
+                            dest: game_dir.join(rel),
+                            size: f.size,
+                            sha256: if f.sha256.is_empty() {
+                                None
+                            } else {
+                                Some(f.sha256.clone())
+                            },
+                            sha1: None,
+                        })
+                    })
+                    .collect();
+
+                let app_dl = app.clone();
+                let errs = download_batch(&http, tasks, 8, cancel.clone(), move |p| {
+                    let frac = if p.total_bytes > 0 {
+                        p.done_bytes as f64 / p.total_bytes as f64
+                    } else {
+                        p.done_files as f64 / p.total_files.max(1) as f64
+                    };
+                    let pct = 8.0 + frac * 88.0;
+                    emit_progress(
+                        &app_dl,
+                        pct,
+                        format!(
+                            "Actualizando ({}/{}) · {}/{}",
+                            p.done_files,
+                            p.total_files,
+                            fmt_bytes(p.done_bytes),
+                            fmt_bytes(p.total_bytes)
+                        ),
+                        None,
+                        Some(p.speed_bps),
+                    );
+                })
+                .await;
+
+                if cancel.load(Ordering::Relaxed) {
+                    return Err("Actualización cancelada.".to_string());
+                }
+                if !errs.is_empty() {
+                    return Err(format!(
+                        "No se pudieron actualizar {} archivo(s). Reintenta.",
+                        errs.len()
+                    ));
+                }
+            }
+
+            let removed = apply_removals(&manifest, &game_dir);
+            if !removed.is_empty() {
+                tracing::info!("Archivos antiguos eliminados: {:?}", removed);
+            }
+            let statuses = build_client_statuses(&tracked_clients, &game_dir);
+            let _ = app.emit("launcher://clients-updated", statuses);
+            emit_progress(&app, 100.0, "Actualizado · Listo para jugar", None, None);
+            Ok(total_files)
+        }
+        .await;
+
+        match result {
+            Ok(total) => {
+                let _ = app.emit(
+                    "launcher://update-complete",
+                    serde_json::json!({ "ok": true, "totalFiles": total }),
+                );
+            }
+            Err(err) => {
+                tracing::error!("Error actualizando: {}", err);
+                emit_progress(&app, 0.0, err, None, None);
+                let _ = app.emit(
+                    "launcher://update-complete",
+                    serde_json::json!({ "ok": false }),
+                );
+            }
+        }
+        st.playing.store(false, Ordering::SeqCst);
+        let _ = app.emit("launcher://updating", false);
+    });
+
     Ok(())
 }
 
