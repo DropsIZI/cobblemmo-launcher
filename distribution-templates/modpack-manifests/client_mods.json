@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-12-19T05:06:45Z",
-  "mods": [
-    {
-      "id": "cobblemmo-client",
-      "path": "mods/cobblemmo-client-1.0.0.jar",
-      "url": "https://github.com/DropsIZI/cobblemmo-modpack/releases/download/client-latest/cobblemmo-client-1.0.0.jar",
-      "sha256": "89471e0239ecc5415824985948e02ed4c7980ac937f7b2a43b3676707502bccc",
-      "size": 66637154,
-      "source": "client",
-      "version": "1.1.1",
-      "updated_at": "2026-12-19T05:06:45Z"
-    },
-    {
-      "id": "cobblemmo-ruleta-client",
-      "path": "mods/cobblemmo-ruleta-client-1.0.0.jar",
-      "url": "https://github.com/DropsIZI/cobblemmo-modpack/releases/download/client-latest/cobblemmo-ruleta-client-1.0.0.jar",
-      "sha256": "325caa337fdac9992dc515edd52a4ee02189208660a98226bc0d58afb4a0c230",
-      "size": 10733390,
-      "source": "client",
-      "version": "1.1.1",
-      "updated_at": "2026-12-19T05:06:45Z"
-    }
-  ]
+    "updated_at":  "2026-12-19T16:57:33Z",
+    "mods":  [
+                 {
+                     "id":  "cobblemmo-client",
+                     "path":  "mods/cobblemmo-client-1.0.0.jar",
+                     "url":  "https://github.com/DropsIZI/cobblemmo-modpack/releases/download/client-latest/cobblemmo-client-1.0.0.jar",
+                     "sha256":  "c04298abcf0821be4700291349376c2b5aaf755c16e4bfc89fb07e8bb5fcbeb4",
+                     "size":  66642085,
+                     "source":  "client",
+                     "version":  "0810430",
+                     "updated_at":  "2026-12-19T16:57:33Z"
+                 },
+                 {
+                     "id":  "cobblemmo-ruleta-client",
+                     "path":  "mods/cobblemmo-ruleta-client-1.0.0.jar",
+                     "url":  "https://github.com/DropsIZI/cobblemmo-modpack/releases/download/client-latest/cobblemmo-ruleta-client-1.0.0.jar",
+                     "sha256":  "325caa337fdac9992dc515edd52a4ee02189208660a98226bc0d58afb4a0c230",
+                     "size":  10733390,
+                     "source":  "client",
+                     "version":  "1.1.1",
+                     "updated_at":  "2026-12-19T05:06:45Z"
+                 }
+             ]
 }
