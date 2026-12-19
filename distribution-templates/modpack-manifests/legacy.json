@@ -5,7 +5,7 @@
   "fabric_loader": "0.20.1",
   "server_host": "",
   "server_port": 25565,
-  "updated_at": "2026-12-19T05:06:45Z",
+  "updated_at": "2026-12-19T16:40:01Z",
   "files": [
     {
       "path": "mods/accessories-fabric-1.1.0-beta.54+1.21.1.jar",
@@ -678,6 +678,69 @@
       "sha256": "71fa172352489b80ef3d8332bb7b38908554da564c668f30e0240ca9f7e39cfa",
       "size": 48998223,
       "source": "modrinth"
+    },
+    {
+      "path": "shaderpacks/Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip",
+      "url": "https://cdn.modrinth.com/data/ZvMtQlho/versions/kC2Y8q1P/Bliss_v2.1.2_%28Chocapic13_Shaders_edit%29.zip",
+      "sha256": "f41db92acc585fe9ffe0cc124d6ecaea27cef9ded91129ebc2a8e60226947b2c",
+      "size": 1791406,
+      "source": "modrinth"
+    },
+    {
+      "path": "shaderpacks/BSL_v10.1.9.zip",
+      "url": "https://cdn.modrinth.com/data/Q1vvjJYV/versions/UOovZBcu/BSL_v10.1.9.zip",
+      "sha256": "0bea021966f5762306285c41234e1edb6e096ec0423a4ec5b99307df77a31d16",
+      "size": 1137645,
+      "source": "modrinth"
+    },
+    {
+      "path": "shaderpacks/ComplementaryReimagined_r5.10.1.zip",
+      "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
+      "sha256": "f40440916515ce17ce51f86a974b3fcbf40b29a776138ab2d31d3a2a6cc5a928",
+      "size": 567666,
+      "source": "modrinth"
+    },
+    {
+      "path": "shaderpacks/ComplementaryUnbound_r5.10.1.zip",
+      "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/6R8q1g3h/ComplementaryUnbound_r5.10.1.zip",
+      "sha256": "1e0f191d15966f70f5369217a61230b2d6b13975921503ff6dd1cd9f7d2759c4",
+      "size": 567670,
+      "source": "modrinth"
+    },
+    {
+      "path": "shaderpacks/MakeUp-UltraFast-9.6b.zip",
+      "url": "https://cdn.modrinth.com/data/izsIPI7a/versions/lmC9ppNR/MakeUp-UltraFast-9.6b.zip",
+      "sha256": "c5c864c7865e5161e6dcd806f18b430fe94be5c9611a3f96644eb475f1454206",
+      "size": 406863,
+      "source": "modrinth"
+    },
+    {
+      "path": "shaderpacks/photon_v1.4.zip",
+      "url": "https://cdn.modrinth.com/data/lLqFfGNs/versions/BnGklH5y/photon_v1.4.zip",
+      "sha256": "da0929b38f5fd99befaaa8cd141cbf60e1fad05b92d916d0eeeee7c79f86c0fd",
+      "size": 3857333,
+      "source": "modrinth"
+    },
+    {
+      "path": "shaderpacks/rethinking-voxels_r0.1-beta9.zip",
+      "url": "https://cdn.modrinth.com/data/kmwfVOoi/versions/cpD4esk9/rethinking-voxels_r0.1-beta9.zip",
+      "sha256": "a8cd9d4338c7d3d1fffecc4525348a31ea3d219ef31382c51d5ddc3b4b0114e1",
+      "size": 8301317,
+      "source": "modrinth"
+    },
+    {
+      "path": "shaderpacks/Solas Shader V3.9.zip",
+      "url": "https://cdn.modrinth.com/data/EpQFjzrQ/versions/IsqhVpb8/Solas%20Shader%20V3.9.zip",
+      "sha256": "e207c3c7e2ca572457e03b998dbfa383fb1251324ad78ea7b7faee90b533d748",
+      "size": 1243081,
+      "source": "modrinth"
+    },
+    {
+      "path": "config/iris.properties",
+      "url": "https://raw.githubusercontent.com/DropsIZI/cobblemmo-modpack/main/configs/iris.properties",
+      "sha256": "861aa5acf10e5adcb25f0d1257d5a41138f68f6de9e68bdbab4e30502634670b",
+      "size": 256,
+      "source": "config"
     }
   ]
 }
