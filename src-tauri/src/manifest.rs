@@ -37,6 +37,8 @@ pub struct ModpackManifest {
     #[serde(default)]
     pub version: String,
     #[serde(default)]
+    pub config_version: u32,
+    #[serde(default)]
     pub name: String,
     #[serde(default = "default_mc_ver")]
     pub minecraft_version: String,
@@ -482,6 +484,7 @@ mod tests {
 
         let manifest = ModpackManifest {
             version: "1.1.1".to_string(),
+            config_version: 1,
             name: "Test".to_string(),
             minecraft_version: "1.21.1".to_string(),
             fabric_loader: "0.19.3".to_string(),
@@ -525,6 +528,7 @@ mod tests {
 
         assert_eq!(base.minecraft_version, "1.21.1");
         assert_eq!(base.fabric_loader, "0.20.1");
+        assert!(base.config_version >= 1);
         assert!(base.files.len() >= 90);
         assert_eq!(clients.mods.len(), 2);
 

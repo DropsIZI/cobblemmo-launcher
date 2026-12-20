@@ -245,10 +245,11 @@ pub async fn check_updates(state: State<'_, AppState>, force_verify: Option<bool
                 c.server_port = manifest.server_port;
                 let _ = c.save();
             }
+            let force_cfgs = manifest.config_version > cfg.applied_config_version;
             let pending = compute_pending_files(
                 &manifest,
                 &game_dir,
-                false,
+                force_cfgs,
                 force_verify.unwrap_or(false),
             );
             let pending_bytes: u64 = pending.iter().map(|f| f.size).sum();
@@ -611,7 +612,8 @@ pub async fn update_modpack(app: AppHandle, state: State<'_, AppState>) -> Resul
             emit_progress(&app, 4.0, "Buscando actualizaciones…", None, None);
             let (manifest, tracked_clients) =
                 fetch_merged_manifest(&http, &mode.key, &mode.manifest_path).await?;
-            let pending = compute_pending_files(&manifest, &game_dir, false, false);
+            let force_cfgs = manifest.config_version > cfg.applied_config_version;
+            let pending = compute_pending_files(&manifest, &game_dir, force_cfgs, false);
             let total_files = manifest.files.len();
 
             if !pending.is_empty() {
@@ -683,6 +685,11 @@ pub async fn update_modpack(app: AppHandle, state: State<'_, AppState>) -> Resul
             let removed = apply_removals(&manifest, &game_dir);
             if !removed.is_empty() {
                 tracing::info!("Archivos antiguos eliminados: {:?}", removed);
+            }
+            if force_cfgs {
+                let mut c = st.cfg.lock().await;
+                c.applied_config_version = manifest.config_version;
+                let _ = c.save();
             }
             let statuses = build_client_statuses(&tracked_clients, &game_dir);
             let _ = app.emit("launcher://clients-updated", statuses);
@@ -760,7 +767,8 @@ pub async fn play(app: AppHandle, state: State<'_, AppState>) -> Result<(), Stri
             emit_progress(&app, 2.0, "Comprobando actualizaciones del servidor…", None, None);
             let (manifest, tracked_clients) =
                 fetch_merged_manifest(&http, &mode.key, &mode.manifest_path).await?;
-            let pending = compute_pending_files(&manifest, &game_dir, false, false);
+            let force_cfgs = manifest.config_version > cfg.applied_config_version;
+            let pending = compute_pending_files(&manifest, &game_dir, force_cfgs, false);
 
             if !pending.is_empty() {
                 let total_bytes: u64 = pending.iter().map(|f| f.size).sum();
@@ -834,6 +842,11 @@ pub async fn play(app: AppHandle, state: State<'_, AppState>) -> Result<(), Stri
             let removed = apply_removals(&manifest, &game_dir);
             if !removed.is_empty() {
                 tracing::info!("Archivos antiguos eliminados: {:?}", removed);
+            }
+            if force_cfgs {
+                let mut c = st.cfg.lock().await;
+                c.applied_config_version = manifest.config_version;
+                let _ = c.save();
             }
 
             // Notify UI of fresh client mod statuses

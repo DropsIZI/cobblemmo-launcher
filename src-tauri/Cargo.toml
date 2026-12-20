@@ -1,6 +1,6 @@
 [package]
 name = "cobblemmo-launcher"
-version = "2.0.0"
+version = "2.1.0"
 description = "Launcher oficial de CobbleMMO Network (Fabric 1.21.1)"
 authors = ["CobbleMMO Network"]
 edition = "2021"

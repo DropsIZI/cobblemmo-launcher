@@ -107,6 +107,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile", type=Path, default=DEFAULT_PROFILE)
     parser.add_argument("--version", default="1.1.1")
+    parser.add_argument("--config-version", type=int, default=1)
     parser.add_argument("--mc-version", default="1.21.1")
     parser.add_argument("--fabric-loader", default="0.20.1")
     parser.add_argument("--server-host", default="")
@@ -219,6 +220,7 @@ def main():
     args.out_dir.mkdir(parents=True, exist_ok=True)
     legacy_manifest = {
         "version": args.version,
+        "config_version": args.config_version,
         "name": "CobbleMMO Legacy",
         "minecraft_version": args.mc_version,
         "fabric_loader": args.fabric_loader,

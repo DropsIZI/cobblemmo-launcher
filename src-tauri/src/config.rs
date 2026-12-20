@@ -110,6 +110,7 @@ pub struct LauncherConfig {
     pub mode: String,
     pub ram_gb: u32,
     pub ram_auto: bool,
+    pub applied_config_version: u32,
     pub java_path: String,
     pub auth_mode: String, // "none" | "offline" | "premium"
     pub username: String,
@@ -126,6 +127,7 @@ impl Default for LauncherConfig {
             mode: "legacy".to_string(),
             ram_gb: recommended_ram_gb(),
             ram_auto: true,
+            applied_config_version: 0,
             java_path: String::new(),
             auth_mode: "none".to_string(),
             username: String::new(),
