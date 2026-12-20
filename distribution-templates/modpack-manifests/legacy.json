@@ -5,7 +5,7 @@
   "fabric_loader": "0.20.1",
   "server_host": "",
   "server_port": 25565,
-  "updated_at": "2026-12-19T16:40:01Z",
+  "updated_at": "2026-12-20T01:39:19Z",
   "files": [
     {
       "path": "mods/accessories-fabric-1.1.0-beta.54+1.21.1.jar",
@@ -740,6 +740,13 @@
       "url": "https://raw.githubusercontent.com/DropsIZI/cobblemmo-modpack/main/configs/iris.properties",
       "sha256": "861aa5acf10e5adcb25f0d1257d5a41138f68f6de9e68bdbab4e30502634670b",
       "size": 256,
+      "source": "config"
+    },
+    {
+      "path": "options.txt",
+      "url": "https://raw.githubusercontent.com/DropsIZI/cobblemmo-modpack/main/configs/options.txt",
+      "sha256": "467cd8427e52aed0a3013b340b7d1d6018c90bb39ad0bae7ee822b59c0a49982",
+      "size": 14705,
       "source": "config"
     }
   ]
