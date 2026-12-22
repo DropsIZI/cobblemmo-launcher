@@ -1,6 +1,10 @@
-# CobbleMMO Network Launcher (v2.0 · Rust + Tauri 2)
+# CobbleMMO Network Launcher (v2.1.1 · Rust + Tauri 2)
 
-Launcher oficial de nueva generación para **CobbleMMO Network** (Minecraft **1.21.1**, **Fabric Loader 0.19.3**), reescrito completamente en **Rust + Tauri 2**.
+Launcher oficial de código abierto (licencia **MIT**) para **CobbleMMO Network** (Minecraft **1.21.1**, **Fabric Loader 0.20.1**), reescrito en **Rust + Tauri 2**.
+
+- **Web oficial:** https://incnovadittos.net
+- **Descargas oficiales (Portable ZIP, MSI, Setup.exe + SHA-256):** https://github.com/DropsIZI/cobblemmo-modpack/releases/tag/launcher-v2.1.1
+- **Discord oficial:** https://discord.gg/PDzhV7CnhG
 
 Adaptado del launcher original `cobbleversemmo-launcher` (Python/PyInstaller) hacia una arquitectura moderna, nativa, ligera (~8 MB) y con auto-actualización automática de los dos mods cliente propios:
 - `VexxLy/cobblemmo-client` → **`cobblemmo-client-*.jar`**
@@ -28,15 +32,16 @@ Adaptado del launcher original `cobbleversemmo-launcher` (Python/PyInstaller) ha
 
 ---
 
-## Instalador todo-en-uno (`CobbleMMO-Launcher-Setup.exe`)
+## Distribución limpia (v2.1.1 — sin scripts ocultos)
 
-El instalador NSIS generado por Tauri 2 está completamente en español, con artes oficiales de **CobbleMMO Network** (`sidebar.bmp` / `header.bmp` / icono), y deja el PC listo sin que el jugador tenga que instalar nada a mano:
+A partir de la versión **2.1.1**, el launcher se compila y empaqueta de forma completamente transparente:
 
-1. **Microsoft Edge WebView2 Runtime** — bootstrapper oficial embebido (`embedBootstrapper`, instalación silenciosa si falta).
-2. **Microsoft Visual C++ Redistributable 2015–2022 (x64)** — verificado vía registro de 64 bits en `src-tauri/nsis/hooks.nsh`; si falta, lo descarga de `aka.ms/vs/17/release/vc_redist.x64.exe` y lo instala (pide UAC solo en ese caso).
-3. **Cierre automático de versión previa** antes de actualizar + creación de accesos directos y carpetas `%APPDATA%\CobbleMMO\`.
-4. **Java 21 (Mojang Runtime `java-runtime-delta`), Minecraft 1.21.1, Fabric Loader 0.19.3 y los 98 mods/recursos** — se descargan automáticamente en paralelo al pulsar **JUGAR**.
-5. **Desinstalación segura:** no borra mundos, capturas ni ajustes en `%APPDATA%\CobbleMMO\`.
+1. **Sin PowerShell ni `taskkill`:** se eliminó cualquier script externo o cierre forzado de procesos (`src-tauri/nsis/hooks.nsh` solo crea las carpetas `%APPDATA%\CobbleMMO\` y `%APPDATA%\CobbleMMO\logs\`).
+2. **CRT estático (`+crt-static`):** no requiere instalar Visual C++ Redistributable aparte en Windows 10/11 (64 bits).
+3. **WebView2 oficial bajo demanda (`downloadBootstrapper`):** no incrusta ejecutables silenciosos dentro del instalador.
+4. **Tres opciones limpias:** `CobbleMMO-Launcher-Portable.zip` (recomendado), `CobbleMMO-Launcher.msi` (WiX) y `CobbleMMO-Launcher-Setup.exe` (`zlib`), acompañados de `SHA256SUMS.txt`.
+5. **Java 21 (Mojang `java-runtime-delta`), Minecraft 1.21.1, Fabric Loader y mods** se descargan automáticamente en paralelo con verificación `SHA-256` al pulsar **JUGAR**.
+6. **Desinstalación segura:** no borra mundos, capturas ni ajustes en `%APPDATA%\CobbleMMO\`.
 
 ---
 
@@ -95,3 +100,9 @@ Cuando actualices mods en tu perfil `CobbleMMO 1.1.1` de Modrinth App:
 python tools/generate_manifest.py --version 1.1.2
 ```
 Esto regenera `legacy.json`, `client_mods.json` y `upload_extras.ps1` resolviendo automáticamente los mods que estén en Modrinth CDN.
+
+---
+
+## Licencia
+
+Distribuido bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
