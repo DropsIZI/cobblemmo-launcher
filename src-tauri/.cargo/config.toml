@@ -1,0 +1,4 @@
+# Enlaza el runtime de C/C++ (MSVC CRT) de forma estatica dentro del ejecutable
+# para que los jugadores NO necesiten instalar Visual C++ Redistributable aparte.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

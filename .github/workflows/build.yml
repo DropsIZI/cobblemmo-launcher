@@ -40,14 +40,18 @@ jobs:
           COBBLEMMO_MS_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
         run: npx tauri build
 
-      - name: Copy installer with friendly filename
+      - name: Copy installer and package portable ZIP
         shell: pwsh
         run: |
-          $nsis = Get-ChildItem "src-tauri/target/release/bundle/nsis/*-setup.exe" | Select-Object -First 1
-          if (-not $nsis) { throw "No se encontró el instalador NSIS" }
           New-Item -ItemType Directory -Force -Path "dist-release" | Out-Null
-          Copy-Item $nsis.FullName "dist-release/CobbleMMO-Launcher-Setup.exe" -Force
-          Copy-Item "src-tauri/target/release/cobblemmo-launcher.exe" "dist-release/CobbleMMO-Launcher-Portable.exe" -Force
+          $nsis = Get-ChildItem "src-tauri/target/release/bundle/nsis/*-setup.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($nsis) { Copy-Item $nsis.FullName "dist-release/CobbleMMO-Launcher-Setup.exe" -Force }
+          $msi = Get-ChildItem "src-tauri/target/release/bundle/msi/*.msi" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($msi) { Copy-Item $msi.FullName "dist-release/CobbleMMO-Launcher.msi" -Force }
+          Copy-Item "src-tauri/target/release/cobblemmo-launcher.exe" "dist-release/CobbleMMO-Launcher.exe" -Force
+          Compress-Archive -Path "dist-release/CobbleMMO-Launcher.exe" -DestinationPath "dist-release/CobbleMMO-Launcher-Portable.zip" -Force
+          Remove-Item "dist-release/CobbleMMO-Launcher.exe" -Force
+          Get-ChildItem "dist-release/*" | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash)  $(Split-Path $_.Path -Leaf)" } | Set-Content "dist-release/SHA256SUMS.txt" -Encoding ascii
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
